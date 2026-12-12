@@ -65,7 +65,7 @@ CONTRIBUTORS = [
         "name": "Zakariya Arrafi",
         "role": "Contributor",
         "field": "Génie des Systèmes Mécaniques Industriels (GSMI)",
-        "work": "Algèbre 1, Informatique 1, Mécanique du point",
+        "work": "Algèbre 1 & 3, Analyse 3, Informatique 1, Mécanique du point, MDS, MI",
         "avatar": 1,
     },
 ]
@@ -437,6 +437,7 @@ def crumbs(page_url, rel, title):
 
 
 def layout(tree, page_url, rel, title, body, description="", head_extra=""):
+    css = rel_link(page_url, ASSET_PATHS["css"])
     js = rel_link(page_url, ASSET_PATHS["js"])
     root = rel_link(page_url, "index.html")[:-len("index.html")] or "./"
     desc = esc(description or "Course notes, exercises and solutions shared by students. By Ensamien Parrainage.")
@@ -453,7 +454,7 @@ def layout(tree, page_url, rel, title, body, description="", head_extra=""):
 <link rel="canonical" href="{canonical}">
 {FAVICON}
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<style>{ASSET_PATHS["css_text"]}</style>
+<link rel="stylesheet" href="{css}">
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{desc}">
 <meta property="og:site_name" content="Vault by Ensamien Parrainage">
@@ -843,9 +844,11 @@ def build_assets():
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{};:,>])\s*", r"\1", css).replace(";}", "}")
     os.makedirs(os.path.join(OUT, "assets", "fonts"), exist_ok=True)
-    # CSS is inlined in every page (no render-blocking request); the script is
-    # versioned by its hash so a deploy is never hidden behind a cached copy.
-    ASSET_PATHS["css_text"] = css
+    # CSS and JS are content-hashed external files so browsers cache them once across all pages.
+    css_h = hashlib.sha1(css.encode()).hexdigest()[:10]
+    ASSET_PATHS["css"] = f"assets/vault.{css_h}.css"
+    with open(os.path.join(OUT, ASSET_PATHS["css"]), "w", encoding="utf-8") as f:
+        f.write(css)
     # vault.js runs on every page; pdf.js (the reader) only on PDF pages
     for key, name in (("js", "vault"), ("pdf", "pdf")):
         js = read(os.path.join(ASSETS, f"{name}.js"))

@@ -45,15 +45,16 @@
 <div class="tree-body">
 
 <details class="tree-sem">
-<summary><span class="tree-label"><b>Semestre 3</b><small>Pas encore de ressources</small></span></summary>
+<summary><span class="tree-label"><b>Semestre 3</b><small>7 modules avec ressources</small></span></summary>
 <div class="tree-mods">
-<span class="tree-mod is-empty"><b>Analyse 3</b><small>Pas encore de ressources</small></span>
-<span class="tree-mod is-empty"><b>Algèbre 3</b><small>Pas encore de ressources</small></span>
-<span class="tree-mod is-empty"><b>Mécanique Industrielle</b><small>Pas encore de ressources</small></span>
-<span class="tree-mod is-empty"><b>Mécanique du solide</b><small>Pas encore de ressources</small></span>
-<span class="tree-mod is-empty"><b>Électrocinétique 1 &amp; 2</b><small>Pas encore de ressources</small></span>
+<a class="tree-mod" href="api2/s3/analyse-3/"><b>Analyse 3</b><small>Cours Pr Lazaiz, TD1 à TD4 et examens</small></a>
+<a class="tree-mod" href="api2/s3/algebre-3/"><b>Algèbre 3</b><small>Réduction, euclidiens, hermitiens, TD et examens</small></a>
+<a class="tree-mod" href="api2/s3/mecanique-industrielle/"><b>Mécanique Industrielle</b><small>SysML, cinématique, statique, dynamique, TD et examen</small></a>
+<a class="tree-mod" href="api2/s3/mecanique-du-solide/"><b>Mécanique du solide</b><small>Cours Pr Khatib &amp; Pr Guemimi, résumés, TD1 à TD7, TP et examens</small></a>
+<a class="tree-mod" href="api2/s3/electrocinetique/"><b>Électrocinétique 1 &amp; 2</b><small>Cours, TD, filtrage, quadripôles et examens</small></a>
+<a class="tree-mod" href="api2/s3/electronique-numerique/"><b>Électronique Numérique</b><small>Cours, TD1 à TD4, TP et examens</small></a>
+<a class="tree-mod" href="api2/s3/langue-etrangere-3/"><b>Langue Étrangère 3</b><small>Présentations d'anglais</small></a>
 <span class="tree-mod is-empty"><b>Artistic and cultural skills</b><small>Pas encore de ressources</small></span>
-<span class="tree-mod is-empty"><b>Langue Étrangère 3</b><small>Pas encore de ressources</small></span>
 </div>
 </details>
 
@@ -63,7 +64,7 @@
 <a class="tree-mod" href="api2/s4/analyse-numerique-et-probabilites/"><b>Analyse Numérique et Probabilités</b><small>Scripts Python et projet</small></a>
 <span class="tree-mod is-empty"><b>Optique Géométrique et Optique Physique</b><small>Pas encore de ressources</small></span>
 <span class="tree-mod is-empty"><b>Analyse 4</b><small>Pas encore de ressources</small></span>
-<span class="tree-mod is-empty"><b>Électronique Analogique et Électronique Numérique</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Électronique Analogique</b><small>Pas encore de ressources</small></span>
 <span class="tree-mod is-empty"><b>Électromagnétisme et Physique des ondes</b><small>Pas encore de ressources</small></span>
 <span class="tree-mod is-empty"><b>Langue Étrangère 4</b><small>Pas encore de ressources</small></span>
 <span class="tree-mod is-empty"><b>Développement personnel</b><small>Pas encore de ressources</small></span>
