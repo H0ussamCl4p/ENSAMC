@@ -1,50 +1,79 @@
 # Cycle préparatoire (API)
 
-Deux années préparatoires intégrées. Programme officiel : [fiche de la formation](https://www.ensam-casa.ma/filieres/details?id=47).
+<div class="callout">
+<p>Deux années préparatoires intégrées. Programme officiel : <a href="https://www.ensam-casa.ma/filieres/details?id=47">fiche de la formation</a>.</p>
+<p>Avant de commencer : <a href="avant-api1/">maths pour préparer la prépa</a>. Ouvre une année, puis un semestre : les modules avec des ressources sont en lien.</p>
+</div>
 
-Avant de commencer : [maths pour préparer la prépa](avant-api1/).
+<div class="tree">
 
-Les modules en lien ont des ressources ici.
+<details class="tree-year">
+<summary><span class="tree-label"><b>API1</b><small>1<sup>re</sup> année · S1 et S2</small></span></summary>
+<div class="tree-body">
 
-## API1, semestre 1
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 1</b><small>2 modules avec ressources</small></span></summary>
+<div class="tree-mods">
+<a class="tree-mod" href="api1/s1/analyse-1/"><b>Analyse 1</b><small>Réels, suites, limites, dérivées, DL</small></a>
+<a class="tree-mod" href="api1/s1/informatique-1/"><b>Informatique 1</b><small>Algorithmique et programmation C</small></a>
+<span class="tree-mod is-empty"><b>Algèbre 1</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Mécanique du point matériel</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Chimie générale</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langue Étrangère 1</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Méthodologie de travail universitaire</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- Algèbre 1
-- [Analyse 1](api1/s1/analyse-1/) : nombres réels, suites, limites et continuité, dérivées, développements limités
-- Mécanique du point matériel
-- Chimie générale
-- [Informatique 1](api1/s1/informatique-1/) : [algorithmique](api1/s1/informatique-1/algorithmique/) et [programmation C](api1/s1/informatique-1/programmation-c/)
-- Langue Étrangère 1
-- Méthodologie de travail universitaire
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 2</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Analyse 2</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Algèbre 2</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Thermodynamique et Statique des Fluides</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Construction Mécanique</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Électrostatique &amp; Magnétostatique</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langue Étrangère 2</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Culture digitale</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-## API1, semestre 2
+</div>
+</details>
 
-- Analyse 2
-- Algèbre 2
-- Thermodynamique et Statique des Fluides
-- Construction Mécanique
-- Électrostatique & Magnétostatique
-- Langue Étrangère 2
-- Culture digitale
+<details class="tree-year">
+<summary><span class="tree-label"><b>API2</b><small>2<sup>e</sup> année · S3 et S4</small></span></summary>
+<div class="tree-body">
 
-## API2, semestre 3
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 3</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Analyse 3</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Algèbre 3</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Mécanique Industrielle</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Mécanique du solide</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Électrocinétique 1 &amp; 2</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Artistic and cultural skills</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langue Étrangère 3</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- Analyse 3
-- Algèbre 3
-- Mécanique Industrielle
-- Mécanique du solide
-- Électrocinétique 1 & 2
-- Artistic and cultural skills
-- Langue Étrangère 3
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 4</b><small>1 module avec ressources</small></span></summary>
+<div class="tree-mods">
+<a class="tree-mod" href="api2/s4/analyse-numerique-et-probabilites/"><b>Analyse Numérique et Probabilités</b><small>Scripts Python et projet</small></a>
+<span class="tree-mod is-empty"><b>Optique Géométrique et Optique Physique</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Analyse 4</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Électronique Analogique et Électronique Numérique</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Électromagnétisme et Physique des ondes</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langue Étrangère 4</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Développement personnel</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-## API2, semestre 4
+</div>
+</details>
 
-- [Analyse Numérique et Probabilités](api2/s4/analyse-numerique-et-probabilites/)
-- Optique Géométrique et Optique Physique
-- Analyse 4
-- Électronique Analogique et Électronique Numérique
-- Électromagnétisme et Physique des ondes
-- Langue Étrangère 4
-- Développement personnel
+</div>
 
 ## Hors programme
 
