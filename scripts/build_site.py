@@ -71,7 +71,7 @@ CONTRIBUTORS = [
     {
         "name": "Imane Bouzbiba",
         "role": "Contributor",
-        "field": "ENSAM Casablanca",
+        "field": "Intelligence Artificielle et Génie Informatique (IAGI)",
         "work": "Algèbre 3, Électronique Numérique",
         "avatar": 2,
     },
