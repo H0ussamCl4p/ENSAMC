@@ -1,0 +1,17 @@
+algo = tbe3 m3a HASSAN ELBAHI (youtube)
+
+EXAMEN  ALGORITHMIQUE
+ 
+ex1
+
+conversion decimal hexadecimal
+(td2 comme binaire)
+  
+ex2
+le max et le min des elements positifs et negatifs dun tableau 
+(chercher 4 elmts dans le tableau le min et el max positifs et le min max negatifs, l'ideé simple avec une boucle et si-sinon ....)
+ex3 
+Un algorithme qui permet de réaliser une matrice transposée
+(exam2021)indication T[i][j]=T[j][i]
+ex4 
+DL de cos (exercice dans le Td3 mais construire un algorithme pas une fonction  )
