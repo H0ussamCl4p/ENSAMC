@@ -1,71 +1,116 @@
 # GSI
 
-Génie des Systèmes Industriels. Programme officiel : [fiche de la filière](https://www.ensam-casa.ma/filieres/details?id=15).
+<div class="callout">
+<p>Génie des Systèmes Industriels. Programme officiel : <a href="https://www.ensam-casa.ma/filieres/details?id=15">fiche de la filière</a> · Documents de la filière : <a href="https://drive.google.com/drive/folders/186BMD4eDyG8JPjyYd6-sNqbF8_W_XPgL?usp=drive_link">drive partagé</a>.</p>
+<p>Ouvre une année, puis un semestre : les modules avec des ressources sont en lien.</p>
+</div>
 
-Documents de la filière : [drive partagé](https://drive.google.com/drive/folders/186BMD4eDyG8JPjyYd6-sNqbF8_W_XPgL?usp=drive_link).
+<div class="tree">
 
-Les modules en lien ont des ressources ici.
+<details class="tree-year">
+<summary><span class="tree-label"><b>CI1</b><small>1<sup>re</sup> année · S1 et S2</small></span></summary>
+<div class="tree-body">
 
-## Semestre 1
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 1</b><small>2 modules avec ressources</small></span></summary>
+<div class="tree-mods">
+<a class="tree-mod" href="../cs2c/s1/outils-mathematiques-d-aide-a-la-decision/"><b>Outil d'aide à la décision</b><small>Proche du module CS2C</small></a>
+<a class="tree-mod" href="../tronc-commun/s1/algorithmique-et-programmation-en-python/"><b>Algorithmique et programmation en Python</b><small>Commun à toutes les filières</small></a>
+<span class="tree-mod is-empty"><b>Conception &amp; CAO des systèmes industriels</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Modélisation et Programmation objet</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Métrologie industrielle conventionnelle et tridimensionnelle</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Association convertisseurs machines</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- [Outil d'aide à la décision](../cs2c/s1/outils-mathematiques-d-aide-a-la-decision/) (proche du module CS2C)
-- Conception & CAO des systèmes industriels
-- Modélisation et Programmation objet
-- Métrologie industrielle conventionnelle et tridimensionnelle
-- Association convertisseurs machines
-- [Algorithmique et programmation en Python](../tronc-commun/s1/algorithmique-et-programmation-en-python/) (commun à toutes les filières)
-- Langues étrangères
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 2</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Contrôle et commande</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Bases de données &amp; gestion des applications de production</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Outils mathématiques pour l'ingénieur</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Gestion de la production et de la qualité</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Environnement économique et juridique</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Compétences artistiques et culturelles</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-## Semestre 2
+</div>
+</details>
 
-- Contrôle et commande
-- Bases de données & gestion des applications de production
-- Outils mathématiques pour l'ingénieur
-- Gestion de la production et de la qualité
-- Environnement économique et juridique
-- Compétences artistiques et culturelles
-- Langues étrangères
+<details class="tree-year">
+<summary><span class="tree-label"><b>CI2</b><small>2<sup>e</sup> année · S3 et S4</small></span></summary>
+<div class="tree-body">
 
-## Semestre 3
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 3</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Plasturgie et matériaux composites</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Gestion de la maintenance et surveillance de machine</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Maîtrise statistique des procédés et conception robuste</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Procédés de fabrication et processus d'industrialisation</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>ERP &amp; business intelligence</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Intelligence artificielle</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- Plasturgie et matériaux composites
-- Gestion de la maintenance et surveillance de machine
-- Maîtrise statistique des procédés et conception robuste
-- Procédés de fabrication et processus d'industrialisation
-- ERP & business intelligence
-- Intelligence artificielle
-- Langues étrangères
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 4</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Modélisation, simulation &amp; ordonnancement des systèmes de production</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Logistique industrielle digitalisée, achat et approvisionnement</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Manufacturing Execution System (MES) et fabrication assistée par ordinateur (FAO)</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Sûreté de fonctionnement et risque industriel</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Projet métiers en génie industriel</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Gestion de projets et d'entreprises</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-## Semestre 4
+</div>
+</details>
 
-- Modélisation, simulation & ordonnancement des systèmes de production
-- Logistique industrielle digitalisée, achat et approvisionnement
-- Manufacturing Execution System (MES) et fabrication assistée par ordinateur (FAO)
-- Sûreté de fonctionnement et risque industriel
-- Projet métiers en génie industriel
-- Gestion de projets et d'entreprises
-- Langues étrangères
+<details class="tree-year">
+<summary><span class="tree-label"><b>CI3</b><small>3<sup>e</sup> année · S5 (2 options) et S6</small></span></summary>
+<div class="tree-body">
 
-## Semestre 5, option Ingénierie et digitalisation des Systèmes Industriels (IDSI)
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 5 · Option Ingénierie et digitalisation des Systèmes Industriels (IDSI)</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Digitalisation avancée de la production et de la maintenance</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Finance d'entreprises, GRH et droit des affaires</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Compétences professionnelles</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Gestion lean et six sigma</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Supply chain digitalisée &amp; e-logistique et optimisation avancée de flux des systèmes industriels</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Intelligence artificielle et usine connectée</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- Digitalisation avancée de la production et de la maintenance
-- Finance d'entreprises, GRH et droit des affaires
-- Langues étrangères
-- Compétences professionnelles
-- Gestion lean et six sigma
-- Supply chain digitalisée & e-logistique et optimisation avancée de flux des systèmes industriels
-- Intelligence artificielle et usine connectée
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 5 · Option Ingénierie et Management des Systèmes Industriels (IMSI)</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Gestion lean et six sigma</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Conception avancée des postes de travail et optimisation de flux des systèmes industriels</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Supply chain management et systèmes de production complexes</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Compétences professionnelles</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Finance d'entreprises &amp; GRH &amp; droit des affaires</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Système de management de la qualité, de l'environnement et de la sécurité</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-## Semestre 5, option Ingénierie et Management des Systèmes Industriels (IMSI)
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 6</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Projet de fin d'études</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- Gestion lean et six sigma
-- Conception avancée des postes de travail et optimisation de flux des systèmes industriels
-- Supply chain management et systèmes de production complexes
-- Langues étrangères
-- Compétences professionnelles
-- Finance d'entreprises & GRH & droit des affaires
-- Système de management de la qualité, de l'environnement et de la sécurité
+</div>
+</details>
 
-## Semestre 6
-
-- Projet de fin d'études
+</div>

@@ -290,7 +290,7 @@ body.menu-open{overflow:hidden}
 .pdf-fallback{padding:24px;text-align:center}
 @media(min-width:1024px){.pdf{margin:0;border:1px solid var(--border);border-radius:var(--r-lg);overflow:clip}.pdf-bar{top:46px;border-radius:var(--r-lg) var(--r-lg) 0 0}}
 
-/* API page: purple note and the year > semester > module tree (plain <details>, no JS) */
+/* Cycle pages (API, CI, Master): purple note and expandable tree (plain <details>, no JS) */
 .prose .callout{margin:1.2em 0 1.6em;padding:14px 18px;border-radius:var(--r-lg);background:var(--primary-soft);border:1px solid var(--primary-line)}
 .prose .callout p{margin:.3em 0}
 .tree{display:grid;gap:12px;margin:1.4em 0 2em}
@@ -316,6 +316,7 @@ body.menu-open{overflow:hidden}
 .tree-sem[open]{background:var(--primary-soft)}
 .tree-sem[open]>summary .tree-label b{color:var(--primary)}
 .tree-mods{display:grid;gap:8px;padding:0 10px 10px}
+.tree-body>.tree-mods{padding:0}
 .prose .tree-mod{display:flex;flex-direction:column;gap:2px;padding:11px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;text-decoration:none;transition:box-shadow .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
 .tree-mod b{color:var(--foreground);font-weight:600;font-size:.95rem;line-height:1.3}
 .tree-mod small{color:var(--muted-foreground);font-size:.78rem;line-height:1.35}

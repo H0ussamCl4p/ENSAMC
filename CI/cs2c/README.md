@@ -1,61 +1,103 @@
 # CS2C
 
-Cybersécurité et Cloud Computing. Programme officiel : [fiche de la filière](https://www.ensam-casa.ma/filieres/details?id=20).
+<div class="callout">
+<p>Cybersécurité et Cloud Computing. Programme officiel : <a href="https://www.ensam-casa.ma/filieres/details?id=20">fiche de la filière</a>.</p>
+<p>Ouvre une année, puis un semestre : les modules avec des ressources sont en lien. Cours en ligne gratuits : <a href="ressources.md">ressources CS2C</a>.</p>
+</div>
 
-Les modules en lien ont des ressources ici.
+<div class="tree">
 
-## Semestre 1
+<details class="tree-year">
+<summary><span class="tree-label"><b>CI1</b><small>1<sup>re</sup> année · S1 et S2</small></span></summary>
+<div class="tree-body">
 
-- [Réseaux informatiques et cybersécurité](s1/reseaux-informatiques-et-cybersecurite/)
-- [Système d'exploitation Linux](s1/systeme-d-exploitation-linux/)
-- [Ingénierie des Systèmes d'Information](s1/ingenierie-des-systemes-d-information/) (commun avec IAGI)
-- [Outils Mathématiques d'aide à la décision](s1/outils-mathematiques-d-aide-a-la-decision/)
-- [Structure de données et Algorithmique Avancée](s1/structure-de-donnees-et-algorithmique-avancee/)
-- Langues étrangères
-- [Algorithmique et Programmation en Python](../tronc-commun/s1/algorithmique-et-programmation-en-python/) (commun à toutes les filières)
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 1</b><small>6 modules avec ressources</small></span></summary>
+<div class="tree-mods">
+<a class="tree-mod" href="s1/reseaux-informatiques-et-cybersecurite/"><b>Réseaux informatiques et cybersécurité</b><small>Cours</small></a>
+<a class="tree-mod" href="s1/systeme-d-exploitation-linux/"><b>Système d'exploitation Linux</b><small>Résumé Linux et scripts shell</small></a>
+<a class="tree-mod" href="s1/ingenierie-des-systemes-d-information/"><b>Ingénierie des Systèmes d'Information</b><small>SQL · commun avec IAGI</small></a>
+<a class="tree-mod" href="s1/outils-mathematiques-d-aide-a-la-decision/"><b>Outils Mathématiques d'aide à la décision</b><small>Statistiques inférentielles avec R</small></a>
+<a class="tree-mod" href="s1/structure-de-donnees-et-algorithmique-avancee/"><b>Structure de données et Algorithmique Avancée</b><small>Cours, TP, examens et exercices</small></a>
+<a class="tree-mod" href="../tronc-commun/s1/algorithmique-et-programmation-en-python/"><b>Algorithmique et Programmation en Python</b><small>Commun à toutes les filières</small></a>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-## Semestre 2
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 2</b><small>1 module avec ressources</small></span></summary>
+<div class="tree-mods">
+<a class="tree-mod" href="s2/cryptographie/"><b>Cryptographie</b><small>TP1 à TP4</small></a>
+<span class="tree-mod is-empty"><b>Modélisation et programmation objet</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Développement Web</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Mathématiques pour l'informatique</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Environnement économique et entreprenariat</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Compétences artistiques et culturelles</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- Modélisation et programmation objet
-- Développement Web
-- Mathématiques pour l'informatique
-- [Cryptographie](s2/cryptographie/)
-- Environnement économique et entreprenariat
-- Langues étrangères
-- Compétences artistiques et culturelles
+</div>
+</details>
 
-## Semestre 3
+<details class="tree-year">
+<summary><span class="tree-label"><b>CI2</b><small>2<sup>e</sup> année · S3 et S4</small></span></summary>
+<div class="tree-body">
 
-- Bases de Données Sécurisées
-- Intelligence Artificielle
-- Cybersecurity data analytics
-- Analyse des malwares
-- Langues étrangères
-- Cloud Computing et Infrastructures modernes
-- DevOps et Conteneurisation
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 3</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Bases de Données Sécurisées</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Intelligence Artificielle</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Cybersecurity data analytics</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Analyse des malwares</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Cloud Computing et Infrastructures modernes</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>DevOps et Conteneurisation</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-## Semestre 4
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 4</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>JEE et Sécurité des Applications</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Sécurité OT (Operational Technology) &amp; Smart Grid</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Sécurité Web et PKI</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Sécurité dans le cloud</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Projets Métiers et Séminaires</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Gestion de projets et d'entreprises</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- JEE et Sécurité des Applications
-- Sécurité OT (Operational Technology) & Smart Grid
-- Sécurité Web et PKI
-- Sécurité dans le cloud
-- Projets Métiers et Séminaires
-- Langues étrangères
-- Gestion de projets et d'entreprises
+</div>
+</details>
 
-## Semestre 5
+<details class="tree-year">
+<summary><span class="tree-label"><b>CI3</b><small>3<sup>e</sup> année · S5 et S6</small></span></summary>
+<div class="tree-body">
 
-- Forensique numérique et Gestion des incidents
-- Analyse des risques et Audit de sécurité
-- Text Mining and Deep Learning
-- Cyberdefense et résilience des Infrastructures
-- Management des Ressources Humaines, Finances d'entreprise et Droit des Affaires
-- Langues étrangères
-- Employment skills
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 5</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Forensique numérique et Gestion des incidents</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Analyse des risques et Audit de sécurité</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Text Mining and Deep Learning</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Cyberdefense et résilience des Infrastructures</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Management des Ressources Humaines, Finances d'entreprise et Droit des Affaires</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Langues étrangères</b><small>Pas encore de ressources</small></span>
+<span class="tree-mod is-empty"><b>Employment skills</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-## Semestre 6
+<details class="tree-sem">
+<summary><span class="tree-label"><b>Semestre 6</b><small>Pas encore de ressources</small></span></summary>
+<div class="tree-mods">
+<span class="tree-mod is-empty"><b>Projet de fin d'études</b><small>Pas encore de ressources</small></span>
+</div>
+</details>
 
-- Projet de fin d'études
+</div>
+</details>
 
-Cours en ligne gratuits (Linux, sécurité web, cloud, piles et files, Merise) : [ressources CS2C](ressources.md).
+</div>
