@@ -9,7 +9,7 @@ Les modules en lien ont des ressources ici.
 ## API1, semestre 1
 
 - Algèbre 1
-- Analyse 1
+- [Analyse 1](api1/s1/analyse-1/) : nombres réels, suites, limites et continuité, dérivées, développements limités
 - Mécanique du point matériel
 - Chimie générale
 - [Informatique 1](api1/s1/informatique-1/) : [algorithmique](api1/s1/informatique-1/algorithmique/) et [programmation C](api1/s1/informatique-1/programmation-c/)
