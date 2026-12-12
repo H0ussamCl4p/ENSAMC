@@ -38,6 +38,7 @@ FLOW_URL = "https://flow.hclap.tech/"
 ORIENTATION = "CI/orientation-filieres.html"
 DRIVES_PAGE = "drives.html"
 QCM_PAGE = "qcm.html"
+CONTRIBUTORS_PAGE = "contributors.html"
 
 # Sidebar labels for the cycles, and the names shown on the level boxes of folder pages.
 CYCLES = {"API": "Integrated prep cycle", "CI": "Engineering cycle", "Master": "Master's"}
@@ -52,6 +53,33 @@ DRIVES = [("API1", "2026-2027", "1agpbin9asgD10WXHt4Agk_-0C27z8CY-"),
           ("GSI", "2025-2026", "186BMD4eDyG8JPjyYd6-sNqbF8_W_XPgL"),
           ("GM2A", "2026-2027", "16gkD6kp0codf8mjscpTy4R54hoFfGbHf"),
           ("MSEI", "2025-2026", "1-APZVKuBcKRbjmePPZj6OHiQq5TOmYAY")]
+CONTRIBUTORS = [
+    {
+        "name": "Houssam Choubik",
+        "role": "Founder & President",
+        "field": "Cybersecurity & Cloud Computing (CS2C)",
+        "work": "Vault, API1, API2, CI CS2C, Tronc commun",
+        "avatar": 0,
+    },
+    {
+        "name": "Zakariya Arrafi",
+        "role": "Contributor",
+        "field": "Génie des Systèmes Mécaniques Industriels (GSMI)",
+        "work": "Algèbre 1, Informatique 1, Mécanique du point",
+        "avatar": 1,
+    },
+]
+AVATAR_BGS = ["#f6ecf7", "#eddcf0", "#e8deee", "#f3e5f5"]
+AVATAR_SVGS = [
+    # Minimal geometric fox
+    '<path d="M12 40V22l7-10 5 8h8l5-8 7 10v18c0 5-6 9-16 9s-16-4-16-9z"/><path d="M21 28h2M33 28h2M26 34l2 2 2-2M28 36v4"/>',
+    # Minimal geometric owl
+    '<path d="M14 42V22c0-7 6-12 14-12s14 5 14 12v20"/><path d="M14 16l6 4M42 16l-6 4"/><circle cx="22" cy="26" r="4"/><circle cx="34" cy="26" r="4"/><path d="M26 32l2 3 2-3M19 42h18"/>',
+    # Minimal geometric cat
+    '<path d="M15 44V22l4-10 6 6h6l6-6 4 10v22"/><path d="M22 28h2M32 28h2M25 34h6M12 31h6M38 31h6M12 35h6M38 35h6"/>',
+    # Minimal geometric bird
+    '<path d="M16 44V26c0-9 6-14 13-14 6 0 11 4 12 10l6 3-6 3v16"/><circle cx="31" cy="23" r="1.5" fill="currentColor"/><path d="M21 32c4 0 8 3 9 8"/>',
+]
 
 CODE = {".c": "c", ".h": "c", ".py": "python", ".m": "matlab", ".r": "r", ".sql": "sql", ".algo": "text"}
 KIND = {".pdf": ("PDF", "red"), ".png": ("Image", "blue"), ".jpg": ("Image", "blue"), ".txt": ("Data", "gray")}
@@ -353,6 +381,7 @@ def sidebar(tree, page_url, current_rel):
 <a class="side-link{home_active}" href="{rel_link(page_url, 'index.html')}">{icon('home')}<span>Home</span></a>
 <a class="side-link{' active' if page_url == DRIVES_PAGE else ''}" href="{rel_link(page_url, DRIVES_PAGE)}">{icon('drive')}<span>Shared drives</span></a>
 <a class="side-link{' active' if page_url == QCM_PAGE else ''}" href="{rel_link(page_url, QCM_PAGE)}">{icon('quiz')}<span>QCM de révision</span></a>
+<a class="side-link{' active' if page_url == CONTRIBUTORS_PAGE else ''}" href="{rel_link(page_url, CONTRIBUTORS_PAGE)}">{icon('users')}<span>Contributors</span></a>
 {''.join(groups)}
 <div class="sidebar-foot">
 <a class="side-link subtle" href="{contrib}">{icon('users')}<span>Contribute</span></a>
@@ -628,6 +657,23 @@ def pdf_pages(path):
     return max(counts) if counts else 0
 
 
+def contributor_card(c):
+    idx = c.get("avatar", 0)
+    bg = AVATAR_BGS[idx % len(AVATAR_BGS)]
+    art = AVATAR_SVGS[idx % len(AVATAR_SVGS)]
+    avatar = (f'<div class="contrib-avatar" style="background:{bg}">'
+              f'<svg viewBox="0 0 56 56" aria-hidden="true">{art}</svg>'
+              f'<span class="contrib-badge" title="Verified contributor" aria-hidden="true">'
+              f'<svg viewBox="0 0 16 16"><path d="m4.2 8.2 2.5 2.5 5.1-5.3"/></svg></span></div>')
+    return (f'<div class="contrib-card">{avatar}'
+            f'<div class="contrib-body">'
+            f'<span class="tag purple">{esc(c["role"])}</span>'
+            f'<b>{esc(c["name"])}</b>'
+            f'<p class="contrib-field">{esc(c["field"])}</p>'
+            f'<small class="contrib-work">{esc(c["work"])}</small>'
+            f'</div></div>')
+
+
 def build_home(tree):
     page_url = "index.html"
     counts = {"files": 0, "notes": 0, "code": 0, "nb": 0}
@@ -656,6 +702,13 @@ def build_home(tree):
 <div class="stat"><span class="stat-label">Notes</span><span class="stat-value num">{counts['notes'] + counts['nb']}</span></div>
 </div>
 <p class="muted note-line">Student project, not official. Check solutions with your teachers.</p>
+<section class="contrib-home">
+<div class="contrib-head">
+<div><h2 class="list-title">Contributors</h2><p class="muted">Students building and sharing resources on Vault.</p></div>
+<a class="btn outline" href="{CONTRIBUTORS_PAGE}">All contributors</a>
+</div>
+<div class="contrib-grid">{"".join(contributor_card(c) for c in CONTRIBUTORS)}</div>
+</section>
 <div class="card about">
 <h2>Ensamien Parrainage</h2>
 <div class="about-actions">
@@ -744,6 +797,23 @@ def build_qcm(tree):
     write(page_url, layout(tree, page_url, "qcm", "QCM de révision", body))
 
 
+def build_contributors(tree):
+    page_url = CONTRIBUTORS_PAGE
+    cards = "".join(contributor_card(c) for c in CONTRIBUTORS)
+    n = len(CONTRIBUTORS)
+    callout = ('<article class="prose"><div class="callout">'
+               '<p>Thank you to everyone who shares notes, corrections and resources to help ENSAM Casablanca students.</p>'
+               '<p>Want to join this page? Share your notes or corrections via <a href="CONTRIBUTING.html">Contribute</a>.</p>'
+               '</div></article>')
+    body = (page_head([("Ensamien Parrainage", "purple"), (f"{n} contributor{'s' if n != 1 else ''}", "gray")],
+                      "Contributors", "The students behind Vault.") +
+            callout +
+            f'<div class="contrib-grid">{cards}</div>')
+    names = " ".join(f'{c["name"]} {c["role"]} {c["field"]} {c["work"]}' for c in CONTRIBUTORS)
+    add_search(page_url, "Contributors", "", f"contributors team {names}")
+    write(page_url, layout(tree, page_url, "contributors", "Contributors", body))
+
+
 def build_extra(tree):
     for name in EXTRA_PAGES:
         title, meta, body = render_md(os.path.join(ROOT, name))
@@ -822,6 +892,7 @@ def main():
     build_home(tree)
     build_drives(tree)
     build_qcm(tree)
+    build_contributors(tree)
     build_extra(tree)
     build_404(tree)
     build_sitemap()

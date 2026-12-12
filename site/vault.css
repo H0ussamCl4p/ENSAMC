@@ -143,6 +143,25 @@ body.menu-open{overflow:hidden}
 .card p{margin:0}
 .about-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 
+/* Contributors (cards + minimal purple line-art avatars) */
+.contrib-home{margin:32px 0 8px}
+.contrib-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.contrib-head .list-title{margin:0 0 2px}
+.contrib-head p{margin:0}
+.contrib-grid{display:grid;gap:12px;margin:16px 0}
+.contrib-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:18px;border:1px solid var(--border);border-radius:var(--r-xl);background:var(--card);box-shadow:var(--shadow-card);transition:border-color .15s var(--ease),transform .15s var(--ease)}
+.contrib-card:hover{border-color:var(--primary-line);transform:translateY(-1px)}
+.contrib-avatar{position:relative;display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:var(--r-lg);border:1px solid var(--primary-line);color:var(--primary)}
+.contrib-avatar>svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.contrib-badge{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--primary);border:2px solid #fff;color:#fff}
+.contrib-badge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.contrib-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.contrib-body b{margin-top:4px;color:var(--foreground);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.contrib-field{margin:0;color:var(--text);font-size:.88rem;line-height:1.4}
+.contrib-work{margin-top:4px;color:var(--muted-foreground);font-size:.78rem;line-height:1.4}
+@media(min-width:600px){.contrib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.contrib-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* File list: a Notion style table view */
 .list{border-top:1px solid var(--border)}
 .list-head{display:none}
