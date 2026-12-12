@@ -1,0 +1,234 @@
+Exercice 1
+------------
+
+#include <stdio.h>
+#include <stdlib.h>
+#define taille_max 50
+
+int main()
+{
+    unsigned N;
+    int T[taille_max];
+    do{
+    printf("Donner la taille du tableau\n");
+    scanf("%u", &N);
+    } while(N>50);
+
+    printf("Remplissage du tableau\n");
+    for(unsigned i=0; i<N; i++){
+        printf("T[%u]=", i);
+        scanf("%d", (T+i));/* ou scanf("%d", &T[i])*/
+    }
+    printf("\nAffichage du tableau\n");
+    for(unsigned i=0; i<N; i++){
+        printf("T[%u]=%d\n", i, *(T+i));/*printf("T[%u]=%d\n", i, T[i])*/
+    }
+    return 0;
+}
+
+***************************************************************************************************************
+Exercice 2
+------------
+#include <stdio.h>
+#include <stdlib.h>
+#define taille_max 50
+int main()
+{
+    void Tab_remplir(unsigned N, int T[taille_max]);
+    void Tab_afficher(unsigned N, int T[taille_max]);
+    void Tab_recherche(int x, unsigned N, int T[taille_max]);
+
+    unsigned N;
+    int x;
+    int T[taille_max];
+
+    do{
+    printf("Donner la taille du tableau\n");
+    scanf("%u", &N);
+    } while(N>50);
+
+    Tab_remplir(N, T);
+
+    Tab_afficher(N, T);
+
+    printf("\nDonner la valeur recherchee\n");
+    scanf("%d", &x);
+
+    Tab_recherche(x, N, T);
+    return 0;
+}
+
+void Tab_remplir(unsigned N, int T[taille_max]){
+
+    for(int i=0; i<N; i++){
+        printf("T[%d]=", i);
+        scanf("%d", (T+i));
+    }
+}
+void Tab_afficher(unsigned N, int T[taille_max]){
+    for(int i=0; i<N; i++){
+    printf("\nT[%d]=%d", i, *(T+i));
+    }
+}
+
+void Tab_recherche(int x, unsigned N, int T[taille_max]){
+    int pos=-1;
+    for(unsigned i=0; i<N; i++){
+        if(*(T+i)==x){
+            pos=i;
+            break;
+            }
+    }
+    if (pos==-1)
+        printf("\nLa valeur %d n'existe pas dans le tableaux", x);
+    else
+        printf("\nLa valeur %d existe dans la position %d", x, pos+1);
+
+}
+
+
+***************************************************************************************************************
+Exercice 3
+------------
+
+#include <stdio.h>
+#include <stdlib.h>
+#define taille_max 100
+int main()
+{
+    unsigned M, N;
+
+    int A[taille_max], B[taille_max];
+
+    void Tab_remplir(unsigned N, int T[taille_max]);
+    void Tab_afficher(unsigned N, int T[taille_max]);
+    void Tab_fusion(unsigned N, int A[taille_max], unsigned M, int B[taille_max]);
+
+    do{
+    printf("\n Donner la taille du tableau A \n");
+    scanf("%u", &N);
+    } while(N>50);
+
+    do{
+    printf("\n Donner la taille du tableau B \n");
+    scanf("%u", &M);
+    } while(N>50);
+
+    printf("\n Remplissage du tableau A \n");
+    Tab_remplir(N, A);
+
+    printf("\n Remplissage du tableau B \n");
+    Tab_remplir(M, B);
+
+    Tab_fusion(N, A, M, B); /*ajout des éléments de B à la fin de A.*/
+
+    printf("\n B ajoute a le fin de A \n");
+    Tab_afficher(N+M, A);
+
+    return 0;
+}
+
+void Tab_remplir(unsigned N, int T[taille_max]){
+    for(unsigned i=0; i<N; i++){
+        printf("T[%d]=", i);
+        scanf("%d", (T+i));
+    }
+}
+
+void Tab_afficher(unsigned N, int T[taille_max]){
+    for(unsigned i=0; i<N; i++){
+    printf("\nT[%d]=%d", i, *(T+i));
+    }
+}
+
+void Tab_fusion(unsigned N, int A[taille_max], unsigned M, int B[taille_max]){
+    for(unsigned i=0; i<M; i++)
+        *(A+N+i)=*(B+i);
+}
+
+
+***************************************************************************************************************
+Exercice 5 Version 1 (Avec utilisation d'une boucle)
+--------------------------------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    void Tab_afficher(unsigned N, int *T);
+
+    int x;
+    unsigned N=9;
+
+    int A[]={12, 23, 34, 45, 56, 67, 78, 89, 90};
+
+    int *P1, *P2;
+    P1=A;
+    P2=&A[0];
+
+    printf("Donner une valeur :\n");
+    scanf("%d", &x);
+/*Sans utiliser la boocle for*/
+    for(unsigned i=0; i<N ; i++){
+        if(*(P1+i)!=x){
+            *P2=*(P1+i);
+             P2++;
+        }
+        else
+            N--;
+    }
+
+    Tab_afficher(N, A);
+    return 0;
+}
+
+void Tab_afficher(unsigned N, int *T){
+
+    for(unsigned i=0; i<N; i++){
+    printf("\nT[%u]=%d", i, *(T+i));
+    }
+}
+
+Exercice 5 Version 2 (Sans utilisation de boucle)
+--------------------------------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    void Tab_afficher(unsigned N, int *T);
+
+    int x, M, N=9;
+
+    int A[]={12, 23, 34, 45, 56, 67, 78, 89, 90};
+
+    int *P1, *P2;
+    P1=A;
+    P2=&A[0];
+    M=N;
+
+    printf("Donner une valeur :\n");
+    scanf("%d", &x);
+
+/*Sans utiliser la boocle for*/
+    do{
+        if(*P1!=x){
+            *P2=*P1;
+            P2++;
+        }
+        else
+            N--;
+        P1++;
+    }while(P1-A<=8);
+
+    Tab_afficher(N, A);
+    return 0;
+}
+void Tab_afficher(unsigned N, int *T){
+
+    for(unsigned i=0; i<N; i++){
+    printf("\nT[%u]=%d", i, *(T+i));
+    }
+}

@@ -1,0 +1,341 @@
+TP4 Exercice 5
+-----------------
+*******************Métode 1: sans utilisation de boucle*******************
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    void Tab_afficher(int N, int *T); /*Nous avons écrit une fonction pour afficher les tableaux, vu qu'on en aura besoin dans plusieurs exercices*/
+
+    int x,occ; /*la variable occ pour compter le nombre d'occurence de la valeur à éliminer*/
+    int N=10; /*N est la taille du tableau*/
+
+    int A[]={12, 23, 23, 45, 56, 23, 78, 89, 90, 23}; /*Ici nous avons considéré que le tableau est disponible*/
+
+    int *P1, *P2;
+    P1=A;
+    P2=A;
+    occ=0;
+
+    printf("Donner une valeur :\n");
+    scanf("%d", &x);
+
+    do{
+        if(*P1!=x){
+            *P2=*P1;
+             P2++;
+        }
+        else
+            occ++;
+        P1++;
+    }while(P1-A<=N);
+
+    Tab_afficher(N-occ, A);
+    return 0;
+}
+
+void Tab_afficher(int N, int *T){
+
+    for(int i=0; i<N; i++){
+    printf("\nT[%u]=%d", i, *(T+i));
+    }
+}
+
+*******************Métode 2: avec utilisation de boucle*******************
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    void Tab_afficher(int N, int *T); /*Nous avons écrit une fonction pour afficher les tableaux, vu qu'on en aura besoin dans plusieurs exercices*/
+
+    int x,occ;
+    int N=10;
+
+    int A[]={12, 23, 23, 45, 56, 23, 78, 89, 90, 23}; /*Ici nous avons considéré que le tableau est disponible*/
+
+    int *P1, *P2;
+    P1=A;
+    P2=A;
+    occ=0;
+
+    printf("Donner une valeur :\n");
+    scanf("%d", &x);
+
+    for(int i=0; i<N ; i++){
+        if(*(P1+i)!=x){
+                *P2=*(P1+i);
+                P2++;
+        }
+        else
+            occ++;
+    }
+
+    Tab_afficher(N-occ, A);
+    return 0;
+}
+
+void Tab_afficher(int N, int *T){
+
+    for(int i=0; i<N; i++){
+    printf("\nT[%u]=%d", i, *(T+i));
+    }
+}
+
+
+TP5 Exercice 2
+-----------------
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n;
+    char jour[8][9]={"Erreur", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"};
+    printf("un nombre entre 1 et 7\n");
+    scanf("%d", &n);
+
+    if(n<1 || n>7)
+        n=0;
+    printf("Le jour de la semaine correspondant est %s", jour[n]);
+    return 0;
+}
+
+
+TP5 Exercice 3
+-----------------
+*******************Métode 1*******************
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    char text[200];
+    int ABC[26];
+    int *PABC;
+    char *PCH;
+    int j;
+
+    printf("Donner une ligne de texte \n");
+    gets(text);
+
+    // Initialiser le tableau ABC[26] par 0
+    PABC=ABC; // Placer le pointeur à la 1ere case du tableau
+    while(PABC-ABC<26){
+        *PABC=0;
+         PABC++;
+    }  /*ou bien en utilisant l'allocation dynamique : int *ABC; ABC=calloc(26, sizeof(int));*/
+
+    // Calcul des occurences
+    PABC=ABC; // Placer le pointeur à la 1ere case du tableau
+    PCH=text; // Placer le pointeur au 1er caractère de la chaine
+    while(*PCH!='\0'){
+        if(*PCH>='A' && *PCH<='Z'){
+            j=*PCH-'A';    // Identifier la case dans ABC corréspondante au caractère *PCH
+            *(PABC+j)+=1;   // Incrémenter dans ABC la case corréspondante au caractère *PCH
+        }
+        else if (*PCH>='a' && *PCH<='z'){
+            j=*PCH-'a';    // Identifier la case dans ABC corréspondante au caractère *PCH
+            *(PABC+j)+=1;  // Incrémenter dans ABC la case corréspondante au caractère *PCH
+        }
+         PCH++;
+    }
+
+    // Affichage des occurences
+    PABC=ABC; // Placer le pointeur à la 1ere case du tableau
+    while(PABC-ABC<26){
+        if(*PABC!=0)
+            printf("%d fois la lettre %c\n", *PABC, 'A'+(PABC-ABC));
+        PABC++;
+    }
+    return 0;
+}
+
+
+*******************Métode 2: En utilisant une fonction pour convertir la chaine de caractère en majuscule*******************
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    void MinToMaj(char *text);
+
+    char text[200];
+    int ABC[26];
+    int *PABC;
+    char *PCH;
+    int j;
+
+    printf("Donner une ligne de texte \n");
+    gets(text);
+
+    printf("Le texte en majiscule\n");
+    MinToMaj(text);
+    printf("%s\n",text);
+
+    // Initialiser le tableau ABC[26] par 0
+    PABC=ABC; // Placer le pointeur à la 1ere case du tableau
+    while(PABC-ABC<26){
+        *PABC=0;
+         PABC++;
+    }  
+
+    // Calcul des occurences
+    PABC=ABC; // Placer le pointeur à la 1ere case du tableau ABC
+    PCH=text; // Placer le pointeur au 1er caractère de la chaine text
+
+    while(*PCH!='\0'){
+        j=*PCH-'A';      // Identifier la case dans ABC corréspondante au caractère *PCH
+        *(PABC+j)+=1; // Incrémenter dans ABC la case corréspondante au caractère *PCH
+         PCH++;
+    }
+
+    // Affichage des occurences
+    PABC=ABC; // Placer le pointeur à la 1ere case du tableau
+    while(PABC-ABC<26){
+        if(*PABC!=0)
+            printf("%d fois la lettre %c\n", *PABC, 'A'+(PABC-ABC));
+        PABC++;
+    }
+    return 0;
+}
+
+void MinToMaj(char *text){
+    while(*text!='\0'){
+        if(*text>='a' && *text<='z')
+            *text=*text-32;
+        text++;
+    }
+}
+
+
+
+TP5 Exercice 5
+-----------------
+*******************Question 1*******************
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <strings.h>
+
+int main()
+{
+    int Est_palindrome(char *text);
+    char text[200];
+
+    printf("Donner une ligne de texte \n");
+    scanf("%s", text);
+
+    Est_palindrome(text);
+
+    return 0;
+}
+
+int Est_palindrome(char *text){
+    int l=strlen(text);
+    char *Pd, *Pf;
+    Pd=text;
+    Pf=(text+l-1);
+
+    while(Pf - Pd>0) {
+        if(*Pf != *Pd && (*Pf - *Pd)!=32 && (*Pf - *Pd)!=-32){
+            printf("\nLe mot represente par une chaine de caracteres n'est pas un palindrome");
+            return 0;}
+        Pd++;
+        Pf--;
+    }
+    printf("\nLe mot represente par une chaine de caracteres est un palindrome");
+    return 0;
+}
+
+*******************Question 2*******************
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <strings.h>
+
+int main()
+{
+    int Est_phrase_phrase_palindrome(char *text);
+
+    char text[200];
+
+    printf("Donner une ligne de texte \n");
+    gets(text);
+
+    Est_phrase_palindrome(text);
+
+    return 0;
+}
+
+int Est_phrase_palindrome(char *text){
+    int l=strlen(text);
+    char *Pd, *Pf;
+    Pd=text;
+    Pf=(text+l-1);
+
+    while(Pf - Pd>0) {
+            while(*Pf==' ')
+                Pf--;
+            while(*Pd==' ')
+                Pd++;
+        if(*Pf != *Pd && (*Pf - *Pd)!=32 && (*Pf - *Pd)!=-32){
+            printf("\nLa phrase n'est pas un palindrome");
+            return 0;}
+        Pd++;
+        Pf--;
+    }
+    printf("\nLa phrase est un palindrome");
+    return 0;
+}
+
+
+TP5 Exercice 6
+------------------
+*******************Fonction de cryptage*******************
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <strings.h>
+#include <ctype.h>
+int main()
+{
+    void crypter(char *text, int n);
+    char text[200];
+    char copytext[200];
+    int n;
+
+    printf("Donner une ligne de texte \n");
+    gets(text);
+
+    printf("Donner le pas de cryptage \n");
+    scanf("%d",&n);
+
+    strcpy(copytext, text);
+
+    crypter(copytext, n);
+
+    printf("%s", copytext);
+
+    return 0;
+}
+
+
+void crypter(char *text, int n){
+
+while(*text!='\0'){
+    if(isdigit(*text))
+        *text= '0' + ((*text-'0'+n) % 10);
+    else if (isalnum(*text)){
+        if (isupper(*text))
+            *text='A'+((*text-'A'+n)%26);
+        else
+            *text='a'+((*text-'a'+n)%26);
+    }
+    text++;
+    }
+
+}
+

@@ -1,0 +1,452 @@
+==========================================================================================================================================
+Exercice 1;
+Ecrire un programme C qui définit une structure point qui contiendra les deux coordonnées d’un point du plan. Puis lit deux points et affiche la distance entre ces deux derniers.
+==========================================================================================================================================
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+
+struct pt{
+int x;
+int y;
+	};
+int main() {
+
+    struct pt a, b;
+    float dist(struct pt a, struct pt b);
+
+    printf("Donnez les coordonnées du point a : ");
+    scanf("%d %d", &a.x, &a.y);
+
+    printf("Donnez les coordonnées du point b : ");
+    scanf("%d %d", &b.x, &b.y);
+
+    printf("La distance entre a et b est %.2f\n", dist(a, b));
+
+
+    return 0;
+    }
+
+float dist(struct pt a, struct pt b){
+    return(sqrt(((a.x - b.x)*(a.x - b.x)+(a.y - b.y)*(a.y - b.y))));
+	}
+
+==========================================================================================================================================
+Exercice 2;
+1. Ecrire un programme C qui définit une structure Personne définie par trois champs : nom, prénom et salaire.
+2. Définir une fonction qui permet de remplir un tableau de type structure Personne de taille N, définissez cette fonction avec deux méthodes différentes (allocation statique et allocation dynamique)
+3. Afficher les noms de toutes les personnes ayant un salaire supérieur ou égal au salaire moyen
+==========================================================================================================================================
+
+*****************Version 1: Remplissage statique*********************
+#include <stdio.h>
+#include <stdlib.h>
+#define t_max 50
+
+struct Personne{
+char nom[t_max];
+char prenom[t_max];
+float salaire;	
+	};
+
+int main(){
+	int n;
+	struct Personne *p;
+	struct Personne t[t_max];
+
+	struct Personne *remplir(int n);
+	void afficher(struct Personne *p, int n);
+	void remplir_t(struct Personne t[], int n);
+
+    printf("Donnez la taille du tableau: ");
+	scanf("%d", &n);
+
+    remplir_t(t, n);
+
+    printf("Affichage tableau \n");
+    afficher(t, n);
+
+return 0;
+}
+
+void afficher(struct Personne *p, int n){
+    for(int i=0; i<n; i++)
+        printf("nom: %s \t prenom: %s\t salaire: %.2f\n", (p+i)->nom, (p+i)->prenom, (p+i)->salaire);
+
+}
+
+void remplir_t(struct Personne t[], int n){
+    for(int i=0; i<n; i++){
+        printf("Saisir le nom, le prenom et le salaire : ");
+        scanf("%s %s %f",t[i].nom, t[i].prenom, &t[i].salaire);}
+}
+
+*******************Version 2: Remplissage dynamique *********************
+#include <stdio.h>
+#include <stdlib.h>
+#define t_max 50
+
+struct Personne{
+char nom[t_max];
+char prenom[t_max];
+float salaire;
+};
+
+int main(){
+	int n;
+	struct Personne *p;
+	struct Personne t[t_max];
+
+	struct Personne *remplir(int n);
+	void afficher(struct Personne *p, int n);
+	void remplir_t(struct Personne t[], int n);
+
+    printf("Donnez la taille du tableau: ");
+   scanf("%d", &n);
+
+    p=remplir(n);
+
+    printf("Affichage tableau \n");
+    afficher(p, n);
+
+return 0;
+}
+
+
+struct Personne *remplir(int n){
+    struct Personne *p = malloc(n*sizeof(struct Personne));
+    for(int i=0; i<n; i++){
+        printf("Saisir le nom, le prenom et le salaire : ");
+        scanf("%s %s %f",&(p+i)->nom, &(p+i)->prenom, &(p+i)->salaire);}
+    return p;
+}
+
+void afficher(struct Personne *p, int n){
+    for(int i=0; i<n; i++)
+        printf("nom: %s \t prenom: %s\t salaire: %.2f\n", (p+i)->nom, (p+i)->prenom, (p+i)->salaire);
+
+}
+
+==========================================================================================================================================
+Exercice 3;
+1. Ecrire un programme C qui définit une structure Etudiant où un étudiant est représenté par son nom, son prénom et une note. Le programme lit ensuite une liste 
+    d’étudiants entrée par l’utilisateur et affiche les noms de tous les étudiants ayant une note supérieure ou égale à 10 sur 20.
+2. Enregistrer la liste des étudiants dans un fichier text.
+==========================================================================================================================================
+#include <stdio.h>
+#include <stdlib.h>
+#define t_max 30
+
+struct Etud{
+	char nom[t_max];
+	char prenom[t_max];
+	float note;
+		};
+
+int main(){
+	int n;
+	struct Etud *p;
+	FILE *f;
+
+	struct Etud *remplir_p(int n);
+	void afficher_p(struct Etud *p, int n);
+
+	printf("Donner la taille : ");
+	scanf("%d", &n);
+
+	p=remplir_p(n);
+	afficher_p(p, n);
+
+	f=fopen("Etudiants.txt", "w");
+	if(f!=NULL){
+    		for(int i=0; i<n; i++){
+        			fprintf( f, "%s \t %s \t %.1f \n", (p+i)->nom, (p+i)->prenom, (p+i)->note);}}
+	fclose(f);
+
+	return 0;
+	}
+
+struct Etud *remplir_p(int n){
+    struct Etud *p=malloc(n*sizeof(struct Etud));
+    for(int i=0; i<n; i++){
+        printf("Saisir le nom, le prenom et le note : ");
+        scanf("%s %s %f", &(p+i)->nom, &(p+i)->prenom, &(p+i)->note);}
+    return p;
+}
+
+void afficher_p(struct Etud *p, int n){
+       for(int i=0; i<n; i++)
+            if((p+i)->note>10)
+                printf("nom: %s \t prenom: %s\t note: %.2f\n", (p+i)->nom, (p+i)->prenom, (p+i)->note);
+}
+==========================================================================================================================================
+Exercice 4;
+Ecrire un programme C, qui lit le nom, le prénom et l’âge de plusieurs personne dans un tableau de structures, puis insère une nouvelle personne dans une position entrée par l’utilisateur.
+==========================================================================================================================================
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define taille 50
+
+struct pers{
+  char nom[20];
+  char prenom[20];
+  int age;  };
+
+int main() {
+
+    struct pers t[taille];
+    int n, pos;
+
+    printf("Donnez le nombre de personne :\n");
+    scanf("%d", &n); 
+    
+    // Remplissage du tableau
+    for(int i=0; i<n; i++){
+        printf("Donnez le nom de la personne N%d :\n ", i+1);
+        fflush(stdin); //fflush(stdin) est utilisée pour vider le flux/tampon (le caractère \n non consommé par scanf()).
+        gets( t[i].nom);
+
+        printf("Donnez le prenom de la personne N%d :\n ", i+1);
+        gets( t[i].prenom);
+
+        printf("Donnez l'age de la personne N%d :\n ", i+1);
+        scanf("%d", &t[i].age);
+           }
+    // Affichage du tableau
+    for(int i=0; i<n; i++)
+            printf("L'age de %s %s est %d \n", t[i].nom, t[i].prenom, t[i].age);
+
+    // Insertion dans une position spécifique
+    printf("Donnez la position d'insertion :\n");
+    scanf("%d", &pos);
+    n++;
+
+    for(int i=n-1; i>=pos; i--){
+        strcpy(t[i].nom, t[i-1].nom);
+        strcpy(t[i].prenom, t[i-1].prenom);
+        t[i].age= t[i-1].age;
+    }
+
+        printf("Donnez le nom de la personne N%d :\n ", pos);
+        fflush(stdin); //fflush(stdin) est utilisée pour effacer les anciens données dans flux/tampon.
+        gets(t[pos-1].nom);
+
+        printf("Donnez le prenom de la personne N%d :\n ", pos);
+        gets(t[pos-1].prenom);
+
+        printf("Donnez l'age de la personne N%d :\n ", pos);
+        scanf("%d", &t[pos-1].age);
+
+    // Affichage du tableau après insertion
+    for(int i=0; i<n; i++)
+        printf("L'age de %s %s est %d \n", t[i].nom, t[i].prenom, t[i].age);
+    return 0;
+    }
+==========================================================================================================================================
+Exercice 5;
+Ecrire un programme C qui lit les noms d’un ensemble personnes avec leurs âges dans un tableau de structures, et supprime ensuite toutes les cases des personnes dont 
+l’âge est supérieur à l’âge moyen.
+==========================================================================================================================================
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define taille 50
+
+struct pers{
+char nom[50];
+float age;
+};
+
+int main() {
+
+    struct pers t[taille];
+    int n, pos;
+    float age_moyen=0;
+
+    printf("Donnez le nombre de personne :\n");
+    scanf("%d", &n);
+
+    // Remplissage du tableau
+    for(int i=0; i<n; i++){
+        printf("Donnez le nom de la personne N%d :\n ", i+1);
+        fflush(stdin);
+        gets( t[i].nom);
+
+        printf("Donnez l'age de la personne N%d :\n ", i+1);
+        scanf("%f", &t[i].age);
+    }
+    // Affichage du tableau
+    for(int i=0; i<n; i++)
+        printf("L'age de %s est %.0f \n", t[i].nom, t[i].age);
+    // Calcul de l'age moyen
+    for(int i=0; i<n; i++)
+        age_moyen+=t[i].age;
+    age_moyen/=n;
+
+    for(int i=0; i<n; i++){
+        if(t[i].age>age_moyen){
+            for(int j=i; j<n-1; j++){
+               t[j].age=t[j+1].age;
+               strcpy(t[j].nom, t[j+1].nom);
+            }
+            n--;
+        }
+    }
+
+    printf("Personnes dont l'age <= %.0f ans sont : \n", age_moyen);
+    for(int i=0; i<n; i++)
+        printf("L'age de %s est %.0f \n", t[i].nom, t[i].age);
+    return 0;
+    }
+
+==========================================================================================================================================
+Exercice 6: Structures imbriquées
+---------------------------------------
+Ecrire un programme C qui définit une structure DateN representant la date de naissance en année, mois et jour. Puis définit une autre structure personne contenant le nom complet d’une personne et sa date de naissance. 
+A l'aide d'une fonction AgeCompa(..., ...) que vous définissiez, comparez l'age de deux personnes saisies par l'utilisateur.
+==========================================================================================================================================
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define mx 50
+
+struct DateN{
+	unsigned j;
+	unsigned m;
+	unsigned a;};
+
+struct Pers{
+        char nom[mx];
+        struct DateN dn;};
+
+int main() {
+struct Pers p1, p2;
+void AgeCompa(struct Pers p1, struct Pers p2);
+
+printf("Le nom de la 1 ere personne : ");
+gets(p1.nom);
+printf("\n Donner le jour, le mois  et l'annee de naissance: ");
+scanf("%u %u %u", &p1.dn.j, &p1.dn.m, &p1.dn.a);
+
+fflush(stdin);
+
+printf("\nLe nom de la 2 eme personne : ");
+gets(p2.nom);
+printf("\n Donner le jour, le mois  et l'annee de naissance: ");
+scanf("%u %u %u", &p2.dn.j, &p2.dn.m, &p2.dn.a);
+
+printf("\n la date de naissance de %s est : %u-%u-%u\n", p1.nom, p1.dn.j, p1.dn.m, p1.dn.a);
+printf("\n la date de naissance de %s est : %u-%u-%u\n", p2.nom, p2.dn.j, p2.dn.m, p2.dn.a);
+
+AgeCompa(p1, p2);
+
+return 0;
+}
+
+void AgeCompa(struct Pers p1, struct Pers p2){
+    if((p1.dn.a == p2.dn.a) && (p1.dn.m == p2.dn.m) && (p1.dn.j == p2.dn.j)){
+        printf("%s et %s ont le meme age", p1.nom, p2.nom);}
+    else if(p1.dn.a > p2.dn.a || ((p1.dn.a == p2.dn.a) && (p1.dn.m > p2.dn.m)) || ((p1.dn.a == p2.dn.a) && (p1.dn.m == p2.dn.m)&& (p1.dn.j > p2.dn.j))){
+        printf("%s dont la date de naissance est %u-%u-%u a plus d'age que %s dont la date de naissance est %u-%u-%u\n", p2.nom, p2.dn.j, p2.dn.m, p2.dn.a, p1.nom, p1.dn.j, p1.dn.m, p1.dn.a);}
+    else {
+        printf("%s dont la date de naissance est %u-%u-%u a plus d'age que %s dont la date de naissance est %u-%u-%u\n", p1.nom, p1.dn.j, p1.dn.m, p1.dn.a, p2.nom, p2.dn.j, p2.dn.m, p2.dn.a);}
+    }
+
+==========================================================================================================================================
+Exercice 7: Structures et fichiers; lecture & affichage des données avec allocation dynamique
+--------------------------------------------------------------------------------------------------------------
+Créer la structure Etudiant avec trois champs : nom, prenom et age.
+Définissez les fonction suivantes:
+1. remplir(struct Etudiant e[ ], int n) : pour remplir un tableau e de type struct Etudiant et de taille n
+2. affiche(struct Etudiant e[ ], int n) : pour afficher le tableau e de type struct Etudiant et de taille n
+3. save(struct Etudiant e[ ], int n, FILE *f) : pour enregistrer les éléments du tableau e de type struct Etudiant et de taille n dans un fichier texte f
+4. load(FILE *f) : pour afficher les éléments du fichier f
+==========================================================================================================================================
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define max 50
+
+struct Etudiant {
+    char nom[20];
+    char prenom[20];
+    int age;
+};
+int taille=0;// variable global accessibles dans n'importe quelle fonction définie dans le programme.
+
+int main()
+{
+    int n;
+    struct Etudiant e[max];
+    struct Etudiant *p;
+    FILE *f;
+
+    void remplir(struct Etudiant e[], int n);
+    void affiche(struct Etudiant e[], int n);
+    void save(struct Etudiant e[], int n, FILE *f);
+    struct Etudiant *load(FILE *f);
+
+    printf("Donner le nombre d'etudiant :\n");
+    scanf("%d", &n);
+
+    //1. remplir(struct Etudiant e[ ], int n) : pour remplir un tableau e de type struct Etudiant et de taille n
+    remplir(e, n);
+
+    //2. affiche(struct Etudiant e[ ], int n) : pour afficher le tableau e de type struct Etudiant et de taille n
+    printf("\nAffichage du taleau:\n");
+    affiche(e, n);
+
+    //3. save(struct Etudiant e[ ], int n, FILE *f) : pour enregistrer les éléments du tableau e de type struct Etudiant et de taille n dans un fichier texte f
+    f=fopen("text.txt", "w");
+    if (f !=NULL){
+        save(e, n, f);
+    fclose(f);
+    }
+
+    //load(FILE *f) : pour télécharger les éléments du fichier f dans un tableau puis les afficher depuis le tableau
+    f=fopen("text.txt", "r");
+    if (f !=NULL){
+    p=load(f);
+    fclose(f);
+    }
+    printf("\nAffichage des elements du fichier text.txt :\n");
+    affiche(p,taille);
+    return 0;
+}
+
+    void remplir(struct Etudiant *e, int n){
+        for(int i=0; i<n; i++){
+        printf("\n Nom : ");
+        scanf("%s", (e + i)->nom);
+        printf("\n Prenom : ");
+        scanf("%s", (e + i)->prenom);
+        printf("\n Age : ");
+        scanf("%d", &(e + i)->age);
+         }
+            }
+
+    void affiche(struct Etudiant *e, int n){
+        for(int i=0; i<n; i++)
+        	printf("%s %s : %d ans\n", (e + i)->nom, (e + i)->prenom, (e + i)->age);
+   }
+
+    void save(struct Etudiant *e, int n, FILE *f){
+       for(int i=0; i<n; i++)
+       	 fprintf(f, "%s %s %d\n", (e + i)->nom, (e + i)->prenom,(e + i)->age);
+       }
+
+    struct Etudiant *load(FILE *f){
+    	struct Etudiant *x;
+    	x=malloc(sizeof(struct Etudiant));
+
+	    //Lecture des données du fichier dans un tableau dont la taille est définit d'une manière dynamique
+   	    while(fscanf(f, "%s%s%d", (x + taille)->nom, (x + taille)->prenom, &(x + taille)->age)==3) {
+       		taille++;
+            x=realloc(x, (taille+1)*sizeof(struct Etudiant));
+        }
+        return x;
+    };
+
