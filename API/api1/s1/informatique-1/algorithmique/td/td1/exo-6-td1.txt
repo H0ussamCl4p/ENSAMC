@@ -1,0 +1,29 @@
+ALGORITHME distanceProjectile
+ Pi,g,V,alpha,delta,y0,a,b,c : REEL
+
+DEBUT
+ Pi <- 3.14
+ g <- 9.8 
+ FAIRE   // introduction avec validation de données
+    AFFICHER("donner les valeurs VALIDES de V et alpha et y0")
+    LIRE(V,alpha,y0)
+    SI((V<=0)OU((alpha<0)OU(alpha>=Pi/2))) ALORS
+	AFFICHER("Valeurs introduites non Valides")
+    FINSI
+ TANTQUE ((V<=0)OU((alpha<0)OU(alpha>=Pi/2))))
+
+  // traitement/calcul
+  //transformation de probléme en resolution d'equation de 2 éme degrés
+  a <- -g/(2*V*V*cos(alpha)*cos(alpha))
+  b <- sin(alpha)/cos(alpha)
+  c <- y0
+  //la résolution
+  delta <- b*b -4*a*c
+  SI (delta <= 0)
+	AFFICHER("les paramétres d'equation ne représente la configuration d'un projectile")
+  SINON
+        D <- -b/(2*a)-racine(delta)/(2*a)
+        AFFICHER("la distance parcourue par le projectile est = ", D)
+  FINSI
+
+FIN

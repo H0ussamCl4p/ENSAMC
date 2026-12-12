@@ -1,0 +1,108 @@
+ALGORITHME Exo6
+i,n : ENTIER
+U: REEL
+DEBUT
+	FAIRE
+		AFFICHER("donner le nombre d'année")
+		LIRE(n)
+	TANTQUE (n<0)
+
+	U <- 20000 //U0 : la somme initiale
+
+	POUR (i <- 1, i<=n, i <- i+1)
+		U <- U + 2.25*U/100
+	FINPOUR
+	AFFICHER("le capitale aprés ",n,"année =",U)
+FIN
+
+ALGORITHME Exo8_1
+i,n : ENTIER
+U: REEL
+DEBUT
+	FAIRE
+		AFFICHER("donner un nombre n")
+		LIRE(n)
+	TANTQUE (n<0)
+
+	U <- 1//U0 : la valeur initiale
+
+	POUR (i <- 1, i<=n, i <- i+1)
+		U <- 6*U + 4
+	FINPOUR
+
+	AFFICHER("U(",n,")=",U)
+FIN
+
+// version officielle 
+ALGORITHME Exo8_2
+i,n,A,B,C : ENTIER
+
+DEBUT
+	FAIRE
+		AFFICHER("donner un nombre n")
+		LIRE(n)
+	TANTQUE (n<0)
+
+	A <- 0 //initialisation par U0
+	B <- 1 // initialisation par U1
+
+	SI((n=0)OU(n=1))ALORS
+		SI(n=0)ALORS
+			AFFICHER("U(",n,")=",A)
+		SINON
+			AFFICHER("U(",n,")=",B)
+		FINSI
+	SINON
+		POUR(i<-2,i<=n,i<-i+1)
+			C<-6*B-9*A//C=U2
+			A <- B // A= U1
+			B <- C //B=U2
+		FINPOUR
+		AFFICHER("U(",n,")=",C)
+	FINSI
+	
+FIN
+//version 2 non conforme
+ALGORITHME Exo8_2bis
+i,n,A,B,C : ENTIER
+
+DEBUT
+	FAIRE
+		AFFICHER("donner un nombre n")
+		LIRE(n)
+	TANTQUE (n<0)
+
+	A <- 0 //initialisation par U0
+	B <- 1 // initialisation par U1
+	C <- n
+	POUR(i<-2,i<=n,i<-i+1)
+		C<-6*B-9*A//C=U2
+		A <- B // A= U1
+		B <- C //B=U2
+	FINPOUR
+	AFFICHER("U(",n,")=",C)
+	
+FIN
+
+
+ALGORITHME Exo8_3
+i,n : ENTIER
+U : REEL
+DEBUT
+	FAIRE
+		AFFICHER("donner un nombre n")
+		LIRE(n)
+	TANTQUE (n<0)
+
+	U <- 4 //initialisation par U0
+	POUR(i<-1,i<=n,i<-i+1)
+		SI (i%2=0)ALORS
+			U <- U/2
+		SINON
+			U <- (U+1)/2
+		FINSI
+	FINPOUR
+	
+	AFFICHER("U(",n,")=",U)
+	
+FIN

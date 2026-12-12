@@ -1,0 +1,40 @@
+ALGORITHME NatureTriangle
+a,b,c : REEL
+DEBUT
+//introduction des données 
+FAIRE   
+   AFFICHER ("Donner les valeurs des 3 cotés (positives))
+   LIRE (a,b,c)
+TANTQUE((a<=0)OU(b<=0)OU(c<=0))
+//traitement
+SI(a+b>=c)OU(a+c>=b)OU(b+c>=a) ALORS
+   SI(a*a+b*b=c*c)OU(a*a+c*c=b*b)OU(b*b+c*c=a*a) ALORS
+       SI((a=b)OU(b=c)OU(a=c)) ALORS
+	   AFFICHER("triangle rectangle-isocéle")
+       SINON
+	   AFFICHER("TRiangle Rectangle")
+       FINSI
+   SINON
+       SI((a=b)OU(b=c)OU(a=c)) ALORS
+           SI((a=b)ET (b=c)) ALORS
+	        AFFICHER("TRiangle équilatérale")
+	   SINON
+		SI ((a+b=c)OU(a+c=b)OU(b+c=a))ALORS
+		     AFFICHER("triangle Isocéle-plat")
+		SINON
+		     AFFICHER("triangle isocéle")
+		FINSI
+	   FINSI
+        SINON
+	   SI((a+b=c)OU(a+c=b)OU(b+c=a)) ALORS
+		AFFICHER("triangle Plat")
+	   SINON
+		AFFICHER("triangle quelconque")
+	   FINSI
+	FINSI
+    FINSI
+SINON 
+    AFFICHER("ces cotés ne peuvent pas former un triangle")
+FINSI
+
+FIN
