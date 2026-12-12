@@ -184,3 +184,74 @@ document.addEventListener("click", (e) => {
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && starClicked) { starClicked = false; setTimeout(() => stars(true), 800); }
 });
+
+// Interactive QCM mode: turns plain Markdown QCM pages (h3 + ol + details) into click-to-answer quizzes with live score.
+(function initQcm() {
+  const prose = document.querySelector("article.prose");
+  if (!prose) return;
+  const headings = [...prose.querySelectorAll("h2, h3")].filter((h) => /^Question\s+\d+/i.test(h.textContent.trim()));
+  if (!headings.length) return;
+  const items = [];
+  for (const h of headings) {
+    let el = h.nextElementSibling, ol = null, det = null;
+    while (el && el.tagName !== "H2" && el.tagName !== "H3" && el.tagName !== "HR") {
+      if (el.tagName === "OL" && !ol) ol = el;
+      if (el.tagName === "DETAILS" && !det) det = el;
+      el = el.nextElementSibling;
+    }
+    if (!ol || !det) continue;
+    const m = det.textContent.match(/R[ée]ponse\s*:\s*(\d+)/i);
+    if (!m) continue;
+    items.push({ ol, det, correct: parseInt(m[1], 10) - 1, answered: false });
+  }
+  if (!items.length) return;
+
+  let score = 0, done = 0;
+  const bar = document.createElement("div");
+  bar.className = "qcm-bar";
+  bar.innerHTML = '<div class="qcm-stat"><b data-qcm-score>Score : 0 / ' + items.length +
+    '</b><small data-qcm-done>0 / ' + items.length + ' répondues</small></div>' +
+    '<button type="button" class="btn outline" data-qcm-reset>Réinitialiser</button>';
+  prose.prepend(bar);
+  const scoreEl = bar.querySelector("[data-qcm-score]");
+  const doneEl = bar.querySelector("[data-qcm-done]");
+
+  function refresh() {
+    scoreEl.textContent = "Score : " + score + " / " + items.length;
+    doneEl.textContent = done + " / " + items.length + " répondues";
+  }
+
+  for (const q of items) {
+    q.ol.classList.add("qcm-opts");
+    const lis = [...q.ol.children].filter((c) => c.tagName === "LI");
+    lis.forEach((li, idx) => {
+      li.dataset.num = String(idx + 1);
+      li.tabIndex = 0;
+      li.setAttribute("role", "button");
+      const pick = () => {
+        if (q.answered) return;
+        q.answered = true;
+        q.ol.classList.add("is-done");
+        done++;
+        if (idx === q.correct) { li.classList.add("is-ok"); score++; }
+        else { li.classList.add("is-bad"); lis[q.correct]?.classList.add("is-ok"); }
+        q.det.open = true;
+        refresh();
+      };
+      li.addEventListener("click", pick);
+      li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+
+  bar.querySelector("[data-qcm-reset]").addEventListener("click", () => {
+    score = 0; done = 0;
+    for (const q of items) {
+      q.answered = false;
+      q.ol.classList.remove("is-done");
+      q.det.open = false;
+      for (const li of q.ol.children) li.classList.remove("is-ok", "is-bad");
+    }
+    refresh();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();

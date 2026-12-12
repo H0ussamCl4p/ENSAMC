@@ -37,6 +37,7 @@ LINKEDIN = "https://www.linkedin.com/company/ensamien-parrainage/posts/"
 FLOW_URL = "https://flow.hclap.tech/"
 ORIENTATION = "CI/orientation-filieres.html"
 DRIVES_PAGE = "drives.html"
+QCM_PAGE = "qcm.html"
 
 # Sidebar labels for the cycles, and the names shown on the level boxes of folder pages.
 CYCLES = {"API": "Integrated prep cycle", "CI": "Engineering cycle", "Master": "Master's"}
@@ -310,6 +311,7 @@ ICONS = {
     "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
     "star": '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>',
     "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+    "quiz": '<circle cx="12" cy="12" r="9"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/>',
 }
 
 
@@ -350,6 +352,7 @@ def sidebar(tree, page_url, current_rel):
 <button class="side-search" type="button" data-search>{icon('search')}<span>Search</span><kbd>Ctrl K</kbd></button>
 <a class="side-link{home_active}" href="{rel_link(page_url, 'index.html')}">{icon('home')}<span>Home</span></a>
 <a class="side-link{' active' if page_url == DRIVES_PAGE else ''}" href="{rel_link(page_url, DRIVES_PAGE)}">{icon('drive')}<span>Shared drives</span></a>
+<a class="side-link{' active' if page_url == QCM_PAGE else ''}" href="{rel_link(page_url, QCM_PAGE)}">{icon('quiz')}<span>QCM de révision</span></a>
 {''.join(groups)}
 <div class="sidebar-foot">
 <a class="side-link subtle" href="{contrib}">{icon('users')}<span>Contribute</span></a>
@@ -676,6 +679,71 @@ def build_drives(tree):
     write(page_url, layout(tree, page_url, "drives", "Shared drives", body))
 
 
+def build_qcm(tree):
+    page_url = QCM_PAGE
+    groups = {}
+    total_qcm = 0
+    total_questions = 0
+    search_terms = ["qcm", "révision", "quiz", "entrainement"]
+    for node in all_nodes(tree):
+        if not node.is_dir or os.path.basename(node.rel).lower() != "qcm":
+            continue
+        sheets = [c for c in node.children if not c.is_dir and c.rel.lower().endswith(".md")
+                  and os.path.basename(c.rel).lower() != "readme.md"]
+        if not sheets:
+            continue
+        parts = node.rel.split("/")
+        # Group by cycle/level/semester (e.g. "API1 · S1") and module/submodule
+        if len(parts) >= 4:
+            cycle_key = f"{nice(parts[1])} · {nice(parts[2])}" if parts[0] == "API" else f"{parts[0]} · {nice(parts[1])} · {nice(parts[2])}"
+            mod_label = " — ".join(nice(p) for p in parts[3:-1])
+        else:
+            cycle_key = nice(parts[0])
+            mod_label = " — ".join(nice(p) for p in parts[1:-1]) or "Général"
+        items = []
+        for s in sheets:
+            raw = read(os.path.join(ROOT, s.rel))
+            q_count = len(re.findall(r"^###\s+Question\s+\d+", raw, re.M))
+            total_qcm += 1
+            total_questions += q_count
+            search_terms.append(s.title)
+            items.append((s.title, s.url, q_count))
+        groups.setdefault(cycle_key, []).append((mod_label, items))
+
+    tree_parts = []
+    auto_open_year = len(groups) <= 2
+    for idx, (cycle_key, mods) in enumerate(groups.items()):
+        open_yr = " open" if (auto_open_year or idx == 0) else ""
+        sem_parts = []
+        mod_total_qcm = sum(len(items) for _, items in mods)
+        mod_total_q = sum(q for _, items in mods for _, _, q in items)
+        for mod_label, items in mods:
+            sub_q = sum(q for _, _, q in items)
+            cards = []
+            for title, url, q_count in items:
+                sub = f"{q_count} questions" if q_count else "QCM"
+                cards.append(f'<a class="tree-mod" href="{rel_link(page_url, url)}"><b>{esc(title)}</b><small>{esc(sub)}</small></a>')
+            open_sem = " open" if len(mods) <= 3 else ""
+            sem_parts.append(
+                f'<details class="tree-sem"{open_sem}><summary><span class="tree-label"><b>{esc(mod_label)}</b>'
+                f'<small>{len(items)} QCM · {sub_q} questions</small></span></summary>'
+                f'<div class="tree-mods">{"".join(cards)}</div></details>'
+            )
+        tree_parts.append(
+            f'<details class="tree-year"{open_yr}><summary><span class="tree-label"><b>{esc(cycle_key)}</b>'
+            f'<small>{mod_total_qcm} QCM · {mod_total_q} questions</small></span></summary>'
+            f'<div class="tree-body">{"".join(sem_parts)}</div></details>'
+        )
+
+    callout = ('<div class="callout"><p>QCM générés à partir des cours, TD/TP et annales d\'examens pour réviser thème par thème.</p>'
+               '<p>Choisis un thème, clique sur tes réponses pour obtenir le score et les explications instantanément.</p></div>')
+    content = f'<article class="prose">{callout}<div class="tree">{"".join(tree_parts)}</div></article>'
+    body = page_head([("Révision", "purple"), (f"{total_qcm} QCM", "gray"), (f"{total_questions} questions", "green")],
+                     "QCM de révision", "Entraîne-toi par module et par thème.") + content
+    add_search(page_url, "QCM de révision", "", " ".join(search_terms))
+    write(page_url, layout(tree, page_url, "qcm", "QCM de révision", body))
+
+
 def build_extra(tree):
     for name in EXTRA_PAGES:
         title, meta, body = render_md(os.path.join(ROOT, name))
@@ -753,6 +821,7 @@ def main():
             build_file(tree, node)
     build_home(tree)
     build_drives(tree)
+    build_qcm(tree)
     build_extra(tree)
     build_404(tree)
     build_sitemap()

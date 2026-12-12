@@ -176,6 +176,20 @@ body.menu-open{overflow:hidden}
 .prose details:not(.tree-year):not(.tree-sem){margin:.6em 0 1.4em;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--subtle)}
 .prose details:not(.tree-year):not(.tree-sem)[open]{border-color:var(--primary-line);background:var(--primary-soft)}
 .prose details:not(.tree-year):not(.tree-sem)>summary{cursor:pointer;font-weight:600;color:var(--primary);user-select:none}
+.qcm-bar{position:sticky;top:calc(var(--bar) + 8px);z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1em 0 1.6em;padding:10px 14px;border:1px solid var(--primary-line);border-radius:var(--r-lg);background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow-card)}
+.qcm-stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:.9rem}
+.qcm-stat b{color:var(--primary);font-variant-numeric:tabular-nums}
+.qcm-stat small{color:var(--muted-foreground);font-size:.82rem;font-variant-numeric:tabular-nums}
+.qcm-bar .btn{min-height:34px;padding:6px 12px;font-size:.84rem}
+.prose ol.qcm-opts{list-style:none;padding:0;margin:.8em 0;display:grid;gap:8px}
+.prose ol.qcm-opts li{display:flex;align-items:baseline;gap:10px;margin:0;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:#fff;cursor:pointer;transition:border-color .15s var(--ease),background .15s var(--ease)}
+.prose ol.qcm-opts li::before{content:attr(data-num);flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:var(--r-pill);background:var(--wash);color:var(--muted-foreground);font-size:.78rem;font-weight:600}
+.prose ol.qcm-opts:not(.is-done) li:hover{border-color:var(--primary-line);background:var(--subtle)}
+.prose ol.qcm-opts.is-done li{cursor:default}
+.prose ol.qcm-opts li.is-ok{border-color:#7cb87c;background:var(--tag-green);color:var(--tag-green-ink);font-weight:500}
+.prose ol.qcm-opts li.is-ok::before{background:#2b6e3f;color:#fff}
+.prose ol.qcm-opts li.is-bad{border-color:#e5948c;background:var(--tag-red);color:var(--tag-red-ink)}
+.prose ol.qcm-opts li.is-bad::before{background:#9f2f2d;color:#fff}
 .prose pre,.nb-out{margin:1em 0;padding:14px 16px;overflow-x:auto;border-radius:var(--r-md);background:var(--muted);font:.84rem/1.6 var(--font-mono);tab-size:4}
 .list-title+.list{margin-top:0}
 
