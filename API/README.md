@@ -12,14 +12,14 @@
 <div class="tree-body">
 
 <details class="tree-sem">
-<summary><span class="tree-label"><b>Semestre 1</b><small>5 modules avec ressources</small></span></summary>
+<summary><span class="tree-label"><b>Semestre 1</b><small>6 modules avec ressources</small></span></summary>
 <div class="tree-mods">
 <a class="tree-mod" href="api1/s1/analyse-1/"><b>Analyse 1</b><small>Réels, suites, limites, dérivées, DL</small></a>
 <a class="tree-mod" href="api1/s1/algebre-1/"><b>Algèbre 1</b><small>Logique, ensembles, arithmétique, structures, polynômes</small></a>
 <a class="tree-mod" href="api1/s1/informatique-1/"><b>Informatique 1</b><small>Algorithmique et programmation C</small></a>
+<a class="tree-mod" href="api1/s1/mecanique-du-point-materiel/"><b>Mécanique du point matériel</b><small>Cours, TD1–TD5, TP et examens</small></a>
 <a class="tree-mod" href="api1/s1/chimie-generale/"><b>Chimie générale</b><small>Atomistique, cristallochimie, organique, thermochimie</small></a>
 <a class="tree-mod" href="api1/s1/methodologie-de-travail-universitaire/"><b>Méthodologie de travail universitaire</b><small>Cours, TD et exposés (Pr Sajid, Pr Chafiq)</small></a>
-<span class="tree-mod is-empty"><b>Mécanique du point matériel</b><small>Pas encore de ressources</small></span>
 <span class="tree-mod is-empty"><b>Langue Étrangère 1</b><small>Pas encore de ressources</small></span>
 </div>
 </details>
