@@ -173,6 +173,9 @@ body.menu-open{overflow:hidden}
 .prose img{border-radius:var(--r-md)}
 .prose .admonition{margin:1em 0;padding:12px 16px;border-radius:var(--r-md);background:var(--primary-soft)}
 .prose .admonition-title{margin:0 0 4px;color:var(--foreground);font-weight:600}
+.prose details:not(.tree-year):not(.tree-sem){margin:.6em 0 1.4em;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--subtle)}
+.prose details:not(.tree-year):not(.tree-sem)[open]{border-color:var(--primary-line);background:var(--primary-soft)}
+.prose details:not(.tree-year):not(.tree-sem)>summary{cursor:pointer;font-weight:600;color:var(--primary);user-select:none}
 .prose pre,.nb-out{margin:1em 0;padding:14px 16px;overflow-x:auto;border-radius:var(--r-md);background:var(--muted);font:.84rem/1.6 var(--font-mono);tab-size:4}
 .list-title+.list{margin-top:0}
 
