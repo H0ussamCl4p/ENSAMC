@@ -68,13 +68,6 @@ CONTRIBUTORS = [
         "work": "Algèbre 1 & 3, Analyse 3, Informatique 1, Mécanique du point, MDS, MI",
         "avatar": 1,
     },
-    {
-        "name": "Imane Bouzbiba",
-        "role": "Contributor",
-        "field": "Intelligence Artificielle et Génie Informatique (IAGI)",
-        "work": "Algèbre 3, Électronique Numérique",
-        "avatar": 2,
-    },
 ]
 AVATAR_BGS = ["#f6ecf7", "#eddcf0", "#e8deee", "#f3e5f5"]
 AVATAR_SVGS = [
