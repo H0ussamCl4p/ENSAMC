@@ -1,12 +1,8 @@
 ---
-title: "QCM 4 — Chaînes, structures et fichiers"
+title: "QCM 4 : Chaînes, structures et fichiers"
 ---
 
-# QCM 4 — Chaînes, structures et fichiers
-
-10 questions basées sur la séance 4, les TP6–TP7 et les examens de programmation C (2014–2017).
-
----
+# QCM 4 : Chaînes, structures et fichiers
 
 ### Question 1
 Combien d'octets occupe en mémoire la chaîne littérale `"ENSAM"` ?
@@ -38,7 +34,7 @@ Que retourne `strcmp("abc", "abc")` ?
 <summary>Voir la réponse</summary>
 
 **Réponse : 3 (`0`).**  
-Piège classique ! `strcmp(s1, s2)` retourne `0` quand les deux chaînes sont **égales** (négatif si `s1 < s2`, positif si `s1 > s2`). On écrit donc `if (strcmp(s1, s2) == 0)`.
+`strcmp(s1, s2)` retourne `0` quand les deux chaînes sont **égales** (négatif si `s1 < s2`, positif si `s1 > s2`). On écrit donc `if (strcmp(s1, s2) == 0)`.
 
 </details>
 
@@ -63,7 +59,7 @@ En C, un nom de tableau n'est pas modifiable par affectation (`s2 = s1` ne compi
 ---
 
 ### Question 4
-Quelle fonction permet d'écrire une sortie formatée **dans une chaîne de caractères** (Contrôle C 2016–2017, Question 15) ?
+Quelle fonction permet d'écrire une sortie formatée **dans une chaîne de caractères** (Contrôle C 2016-2017, Question 15) ?
 
 1. `fprintf`
 2. `sprintf`
@@ -81,7 +77,7 @@ Quelle fonction permet d'écrire une sortie formatée **dans une chaîne de cara
 ---
 
 ### Question 5
-Soit la structure (Examen C 2016–2017) :
+Soit la structure (Examen C 2016-2017) :
 
 ```c
 typedef struct {
@@ -164,7 +160,7 @@ En cas d'échec (fichier inexistant, permissions), `fopen` retourne `NULL`. Util
 ---
 
 ### Question 9
-Pourquoi `scanf("%s", nom);` pose-t-il un problème pour lire un nom complet comme `"ALLOUCH ALI"` (Contrôle C 2014–2015) ?
+Pourquoi `scanf("%s", nom);` pose-t-il un problème pour lire un nom complet comme `"ALLOUCH ALI"` (Contrôle C 2014-2015) ?
 
 1. `%s` ne lit qu'un seul caractère
 2. `%s` s'arrête au premier espace blanc (il ne lira que `"ALLOUCH"`)

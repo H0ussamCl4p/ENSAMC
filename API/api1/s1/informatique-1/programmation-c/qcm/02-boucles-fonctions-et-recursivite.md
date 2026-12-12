@@ -1,12 +1,8 @@
 ---
-title: "QCM 2 — Boucles, fonctions et récursivité"
+title: "QCM 2 : Boucles, fonctions et récursivité"
 ---
 
-# QCM 2 — Boucles, fonctions et récursivité
-
-10 questions basées sur la séance 2, les TP2–TP3 et le contrôle QCM C 2016–2017.
-
----
+# QCM 2 : Boucles, fonctions et récursivité
 
 ### Question 1
 Si le nombre d'itérations est connu à l'avance, quelle boucle est la plus adaptée (Examen QCM C 2016) ?
@@ -27,7 +23,7 @@ Si le nombre d'itérations est connu à l'avance, quelle boucle est la plus adap
 ---
 
 ### Question 2
-Qu'affiche le programme suivant (Contrôle C 2016–2017, Question 8) ?
+Qu'affiche le programme suivant (Contrôle C 2016-2017, Question 8) ?
 
 ```c
 #include <stdio.h>
@@ -60,7 +56,7 @@ En C, les paramètres simples sont passés **par valeur** : `trio` ne modifie qu
 ---
 
 ### Question 3
-Même exercice avec passage par **adresse** (Contrôle C 2016–2017, Question 9) — qu'affiche ce programme ?
+Même exercice avec passage par **adresse** (Contrôle C 2016-2017, Question 9). Qu'affiche ce programme ?
 
 ```c
 #include <stdio.h>

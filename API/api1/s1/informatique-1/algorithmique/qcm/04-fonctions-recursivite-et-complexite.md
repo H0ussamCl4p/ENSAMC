@@ -1,12 +1,8 @@
 ---
-title: "QCM 4 — Fonctions, récursivité et complexité"
+title: "QCM 4 : Fonctions, récursivité et complexité"
 ---
 
-# QCM 4 — Fonctions, récursivité et complexité
-
-10 questions basées sur le cours Fonctions, la Séance 6 (Tris) et la Séance 7 (Complexité).
-
----
+# QCM 4 : Fonctions, récursivité et complexité
 
 ### Question 1
 Quelle est la différence principale entre une **fonction** et une **procédure** en algorithmique ?
@@ -92,7 +88,7 @@ C'est la fonction factorielle : `4 * 3 * 2 * 1 = 24`.
 ---
 
 ### Question 5
-Que retourne `longueur(4829)` pour la fonction récursive suivante (Contrôle C 2014–2015, Exercice 2) ?
+Que retourne `longueur(4829)` pour la fonction récursive suivante (Contrôle C 2014-2015, Exercice 2) ?
 
 ```text
 Fonction longueur(n : Entier) : Entier

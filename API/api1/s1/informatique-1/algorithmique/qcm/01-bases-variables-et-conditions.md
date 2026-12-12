@@ -1,12 +1,8 @@
 ---
-title: "QCM 1 — Bases, variables et conditions"
+title: "QCM 1 : Bases, variables et conditions"
 ---
 
-# QCM 1 — Bases, variables et conditions
-
-10 questions basées sur le cours d'algorithmique, le TD1 et les contrôles continus. Clique sur **Voir la réponse** après avoir réfléchi.
-
----
+# QCM 1 : Bases, variables et conditions
 
 ### Question 1
 Quelle est la valeur de `x` après l'exécution de ces instructions ?

@@ -1,15 +1,11 @@
 ---
-title: "QCM 1 — Bases, types et entrées/sorties"
+title: "QCM 1 : Bases, types et entrées/sorties"
 ---
 
-# QCM 1 — Bases, types et entrées/sorties
-
-10 questions inspirées des séances 0–1, des TP1–TP2 et du contrôle QCM C 2016–2017.
-
----
+# QCM 1 : Bases, types et entrées/sorties
 
 ### Question 1
-Qu'affiche le programme suivant (Contrôle C 2016–2017) ?
+Qu'affiche le programme suivant (Contrôle C 2016-2017) ?
 
 ```c
 #include <stdio.h>
@@ -64,7 +60,7 @@ int main() {
 ---
 
 ### Question 3
-Que fait le programme suivant (Contrôle C 2016–2017) ?
+Que fait le programme suivant (Contrôle C 2016-2017) ?
 
 ```c
 #include <stdio.h>

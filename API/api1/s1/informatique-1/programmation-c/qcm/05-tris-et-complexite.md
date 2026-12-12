@@ -1,12 +1,8 @@
 ---
-title: "QCM 5 — Algorithmes de tri et complexité"
+title: "QCM 5 : Algorithmes de tri et complexité"
 ---
 
-# QCM 5 — Algorithmes de tri et complexité
-
-10 questions basées sur les séances 6 et 7 (Algorithmes de tri et Analyse de la complexité).
-
----
+# QCM 5 : Algorithmes de tri et complexité
 
 ### Question 1
 Quel algorithme de tri compare deux éléments **adjacents** et les échange s'ils ne sont pas dans le bon ordre, faisant « remonter » le plus grand élément en fin de tableau à chaque passage ?

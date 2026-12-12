@@ -1,12 +1,8 @@
 ---
-title: "QCM 3 — Tableaux et matrices"
+title: "QCM 3 : Tableaux et matrices"
 ---
 
-# QCM 3 — Tableaux et matrices
-
-10 questions basées sur les TD2/TD3 et les examens d'algorithmique (palindrome, fusion, insertion, transposée).
-
----
+# QCM 3 : Tableaux et matrices
 
 ### Question 1
 Un tableau `T` de taille `N` est indexé de `0` à `N - 1`. Quel est l'indice de son dernier élément ?
@@ -27,7 +23,7 @@ Avec une indexation à partir de `0` (comme en C), les `N` cases ont pour indice
 ---
 
 ### Question 2
-Pour tester si un tableau `T[0..N-1]` est un **palindrome** (symétrique, Contrôle 1 2019–2020), quelle comparaison doit être vraie pour tout `i` de `0` à `(N DIV 2) - 1` ?
+Pour tester si un tableau `T[0..N-1]` est un **palindrome** (symétrique, Contrôle 1 2019-2020), quelle comparaison doit être vraie pour tout `i` de `0` à `(N DIV 2) - 1` ?
 
 1. `T[i] = T[N - i]`
 2. `T[i] = T[N - 1 - i]`
@@ -45,7 +41,7 @@ Pour `i = 0`, on compare `T[0]` avec le dernier élément `T[N - 1]`. `T[N - i]`
 ---
 
 ### Question 3
-On veut insérer une valeur `VAL` dans un tableau `T[0..N]` dont les `N` premières cases sont déjà triées par ordre **décroissant** (Examen 2016–2017). Quel décalage faut-il faire pour libérer la position `pos` ?
+On veut insérer une valeur `VAL` dans un tableau `T[0..N]` dont les `N` premières cases sont déjà triées par ordre **décroissant** (Examen 2016-2017). Quel décalage faut-il faire pour libérer la position `pos` ?
 
 1. Décaler vers la droite de `pos` jusqu'à `N - 1` (sens croissant)
 2. Décaler vers la droite de `N` vers `pos + 1` en sens **décroissant** : `T[i] <- T[i - 1]`
@@ -99,7 +95,7 @@ La dichotomie élimine la moitié de l'intervalle à chaque étape en comparant 
 ---
 
 ### Question 6
-On fusionne deux tableaux triés `A` (taille `N`) et `B` (taille `M`) dans `FUS` (Examens 2013–2014 & 2015–2016) avec trois indices `iA`, `iB`, `iFUS`. Que fait-on lorsque la boucle `TantQue (iA < N) ET (iB < M)` se termine ?
+On fusionne deux tableaux triés `A` (taille `N`) et `B` (taille `M`) dans `FUS` (Examens 2013-2014 & 2015-2016) avec trois indices `iA`, `iB`, `iFUS`. Que fait-on lorsque la boucle `TantQue (iA < N) ET (iB < M)` se termine ?
 
 1. On s'arrête, `FUS` est déjà complet
 2. On recopie les éléments restants du tableau qui n'est pas encore épuisé dans `FUS`

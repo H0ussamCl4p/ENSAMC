@@ -696,10 +696,10 @@ def build_qcm(tree):
         # Group by cycle/level/semester (e.g. "API1 · S1") and module/submodule
         if len(parts) >= 4:
             cycle_key = f"{nice(parts[1])} · {nice(parts[2])}" if parts[0] == "API" else f"{parts[0]} · {nice(parts[1])} · {nice(parts[2])}"
-            mod_label = " — ".join(nice(p) for p in parts[3:-1])
+            mod_label = " · ".join(nice(p) for p in parts[3:-1])
         else:
             cycle_key = nice(parts[0])
-            mod_label = " — ".join(nice(p) for p in parts[1:-1]) or "Général"
+            mod_label = " · ".join(nice(p) for p in parts[1:-1]) or "Général"
         items = []
         for s in sheets:
             raw = read(os.path.join(ROOT, s.rel))
@@ -735,11 +735,11 @@ def build_qcm(tree):
             f'<div class="tree-body">{"".join(sem_parts)}</div></details>'
         )
 
-    callout = ('<div class="callout"><p>QCM générés à partir des cours, TD/TP et annales d\'examens pour réviser thème par thème.</p>'
-               '<p>Choisis un thème, clique sur tes réponses pour obtenir le score et les explications instantanément.</p></div>')
+    callout = ('<div class="callout"><p>QCM de révision par thème (cours, TD/TP et examens).</p>'
+               '<p>Ouvre un module, choisis un thème et clique sur une réponse pour voir la correction et ton score.</p></div>')
     content = f'<article class="prose">{callout}<div class="tree">{"".join(tree_parts)}</div></article>'
     body = page_head([("Révision", "purple"), (f"{total_qcm} QCM", "gray"), (f"{total_questions} questions", "green")],
-                     "QCM de révision", "Entraîne-toi par module et par thème.") + content
+                     "QCM de révision") + content
     add_search(page_url, "QCM de révision", "", " ".join(search_terms))
     write(page_url, layout(tree, page_url, "qcm", "QCM de révision", body))
 

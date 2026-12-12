@@ -1,15 +1,11 @@
 ---
-title: "QCM 3 — Tableaux, pointeurs et allocation dynamique"
+title: "QCM 3 : Tableaux, pointeurs et allocation dynamique"
 ---
 
-# QCM 3 — Tableaux, pointeurs et allocation dynamique
-
-10 questions directement inspirées de la séance 3, des TP4–TP7 et du contrôle QCM C 2016–2017.
-
----
+# QCM 3 : Tableaux, pointeurs et allocation dynamique
 
 ### Question 1
-Que se passe-t-il à l'exécution de ce code (Contrôle C 2016–2017, Question 3) ?
+Que se passe-t-il à l'exécution de ce code (Contrôle C 2016-2017, Question 3) ?
 
 ```c
 #include <stdio.h>
@@ -38,7 +34,7 @@ int main() {
 ---
 
 ### Question 2
-Qu'affiche le programme suivant (Contrôle C 2016–2017, Question 6) ?
+Qu'affiche le programme suivant (Contrôle C 2016-2017, Question 6) ?
 
 ```c
 #include <stdio.h>
@@ -67,7 +63,7 @@ int main() {
 ---
 
 ### Question 3
-Qu'affiche ce code (Contrôle C 2016–2017, Question 12) ?
+Qu'affiche ce code (Contrôle C 2016-2017, Question 12) ?
 
 ```c
 #include <stdio.h>
@@ -98,7 +94,7 @@ int main() {
 ---
 
 ### Question 4
-Quel est le bug dans cette boucle (Contrôle C 2016–2017, Question 11) ?
+Quel est le bug dans cette boucle (Contrôle C 2016-2017, Question 11) ?
 
 ```c
 #define TAB_LENGTH 3
@@ -123,7 +119,7 @@ Un tableau de taille `3` a pour indices valides `0, 1, 2`. La condition doit êt
 ---
 
 ### Question 5
-Que fait `printf("%p\n", &*ptr);` lorsque `int i; int *ptr = &i;` (Contrôle C 2016–2017, Question 4) ?
+Que fait `printf("%p\n", &*ptr);` lorsque `int i; int *ptr = &i;` (Contrôle C 2016-2017, Question 4) ?
 
 1. Ne compile pas
 2. Affiche l'adresse de `i` en hexadécimal
@@ -159,7 +155,7 @@ Par définition du langage C, `tab[i]` est du sucre syntaxique pour `*(tab + i)`
 ---
 
 ### Question 7
-Pour allouer dynamiquement un tableau de `n` entiers `int` (Contrôle C 2014–2015, Exercice 3), quelle instruction est correcte ?
+Pour allouer dynamiquement un tableau de `n` entiers `int` (Contrôle C 2014-2015, Exercice 3), quelle instruction est correcte ?
 
 1. `int *p = malloc(n);`
 2. `int *p = (int *)malloc(n * sizeof(int));`
@@ -213,7 +209,7 @@ Le C n'a pas de ramasse-miettes : toute mémoire allouée sur le tas avec `mallo
 ---
 
 ### Question 10
-Dans le code suivant, que vaut `*(ptr - 1)` si `int tab[3] = {5, 5, 5}; int *ptr = &tab[3];` (Contrôle C 2016–2017, Question 14) ?
+Dans le code suivant, que vaut `*(ptr - 1)` si `int tab[3] = {5, 5, 5}; int *ptr = &tab[3];` (Contrôle C 2016-2017, Question 14) ?
 
 1. `tab[0]`
 2. `tab[1]`

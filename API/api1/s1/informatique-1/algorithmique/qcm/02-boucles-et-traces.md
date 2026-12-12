@@ -1,15 +1,11 @@
 ---
-title: "QCM 2 — Boucles et traces d'algorithmes"
+title: "QCM 2 : Boucles et traces d'algorithmes"
 ---
 
-# QCM 2 — Boucles et traces d'algorithmes
-
-10 questions basées sur les TD1/TD2 et les contrôles d'algorithmique (dont le contrôle 1 2019–2020).
-
----
+# QCM 2 : Boucles et traces d'algorithmes
 
 ### Question 1
-Que fait l'algorithme `mystere` (Contrôle 1 Algorithmique 2019–2020) pour `N = 123` ?
+Que fait l'algorithme `mystere` (Contrôle 1 Algorithmique 2019-2020) pour `N = 123` ?
 
 ```text
 I <- N
@@ -133,7 +129,7 @@ FinTantQue
 ---
 
 ### Question 6
-Pour vérifier qu'un entier `n > 1` est **parfait** (égal à la somme de ses diviseurs propres, Contrôle 1 2019–2020), jusqu'où suffit-il de faire varier le diviseur candidat `d` ?
+Pour vérifier qu'un entier `n > 1` est **parfait** (égal à la somme de ses diviseurs propres, Contrôle 1 2019-2020), jusqu'où suffit-il de faire varier le diviseur candidat `d` ?
 
 1. De `1` à `n` inclus
 2. De `1` à `n DIV 2` inclus
