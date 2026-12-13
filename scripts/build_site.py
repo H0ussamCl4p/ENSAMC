@@ -9,7 +9,7 @@ Pages:
 - Markdown (.md)              -> same path, .html (README.md -> index.html)
 - Notebooks (.ipynb)          -> same path, .html
 - Code (.c .py .m .R .sql ...) -> file name + .html, raw file kept for download
-- Folders                     -> index.html (README content if any, then the folder listing)
+- Folders                     -> index.html (README content plus unlinked folder/file listings)
 """
 import html
 import json
@@ -504,17 +504,24 @@ def page_head(eyebrow_tags, title, sub="", actions=""):
     return f'<div class="page-head"><div><div class="props">{tags}</div><h1>{esc(title)}</h1>{sub_html}</div>{act}</div>'
 
 
-def listing(node, page_url):
+def links_in(html_body):
+    return {href.partition("#")[0] for href in re.findall(r"""href=["']([^"']+)["']""", html_body)}
+
+
+def listing(node, page_url, linked_urls):
     rows = []
     for c in node.children:
         if c.is_dir or os.path.basename(c.rel).lower() == "readme.md":
+            continue
+        href = rel_link(page_url, c.url)
+        if href in linked_urls:
             continue
         size = os.path.getsize(os.path.join(ROOT, c.rel))
         meta = f"{size / 1024:.0f} KB" if size >= 1024 else f"{size} B"
         label, color, ic = kind_of(c)
         name = os.path.basename(c.rel)
         shown = c.title if c.is_dir else name
-        rows.append(f'<a class="row" href="{rel_link(page_url, c.url)}">{icon(ic)}<span class="row-name">{esc(shown)}</span>'
+        rows.append(f'<a class="row" href="{href}">{icon(ic)}<span class="row-name">{esc(shown)}</span>'
                     f'<span class="tag {color}">{esc(label)}</span><span class="row-meta">{meta}</span></a>')
     if not rows:
         return ""
@@ -529,8 +536,8 @@ def plural(n, word="file"):
     return f"{n} {word}{'s' if n != 1 else ''}"
 
 
-def folder_boxes(node, page_url):
-    subs = [c for c in node.children if c.is_dir]
+def folder_boxes(node, page_url, linked_urls):
+    subs = [c for c in node.children if c.is_dir and rel_link(page_url, c.url) not in linked_urls]
     if not subs:
         return ""
     cards = []
@@ -570,17 +577,19 @@ def build_dir(tree, node):
     page_url = node.url
     readme = next((c for c in node.children if not c.is_dir and os.path.basename(c.rel).lower() == "readme.md"), None)
     title, intro = node.title, ""
+    linked_urls = set()
     if readme:
         t, meta, body = render_md(os.path.join(ROOT, readme.rel))
         title = t or title
         intro = f'<article class="prose">{fix_links(body, page_url, node.rel)}</article>'
+        linked_urls = links_in(intro)
         add_search(page_url, title, section_of(node.rel + "/x"), strip_tags(body))
     else:
         add_search(page_url, title, section_of(node.rel + "/x"), "")
     n_files = sum(1 for x in all_nodes(node) if not x.is_dir)
     head = page_head([("Folder", "gray"), (f"{n_files} files", "purple")], title)
-    lst = listing(node, page_url)
-    boxes = folder_boxes(node, page_url)
+    lst = listing(node, page_url, linked_urls)
+    boxes = folder_boxes(node, page_url, linked_urls)
     body = (head + intro + (f'<h2 class="list-title">Folders</h2>{boxes}' if boxes else "") +
             (f'<h2 class="list-title">Files</h2>{lst}' if lst else ""))
     write(page_url, layout(tree, page_url, node.rel, title, body))
@@ -702,10 +711,9 @@ def build_home(tree):
 <div class="stat"><span class="stat-label">Code</span><span class="stat-value num">{counts['code']}</span></div>
 <div class="stat"><span class="stat-label">Notes</span><span class="stat-value num">{counts['notes'] + counts['nb']}</span></div>
 </div>
-<p class="muted note-line">Student project, not official. Check solutions with your teachers.</p>
 <section class="contrib-home">
 <div class="contrib-head">
-<div><h2 class="list-title">Contributors</h2><p class="muted">Students building and sharing resources on Vault.</p></div>
+<div><h2 class="list-title">Contributors</h2></div>
 <a class="btn outline" href="{CONTRIBUTORS_PAGE}">All contributors</a>
 </div>
 <div class="contrib-grid">{"".join(contributor_card(c) for c in CONTRIBUTORS)}</div>
@@ -807,7 +815,7 @@ def build_contributors(tree):
                '<p>Want to join this page? Share your notes or corrections via <a href="CONTRIBUTING.html">Contribute</a>.</p>'
                '</div></article>')
     body = (page_head([("Ensamien Parrainage", "purple"), (f"{n} contributor{'s' if n != 1 else ''}", "gray")],
-                      "Contributors", "The students behind Vault.") +
+                      "Contributors") +
             callout +
             f'<div class="contrib-grid">{cards}</div>')
     names = " ".join(f'{c["name"]} {c["role"]} {c["field"]} {c["work"]}' for c in CONTRIBUTORS)
