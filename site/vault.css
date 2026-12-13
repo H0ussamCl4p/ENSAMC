@@ -142,6 +142,8 @@ body.menu-open{overflow:hidden}
 .card h2{margin:0 0 6px;font-size:1.2rem;letter-spacing:-.025em}
 .card p{margin:0}
 .about-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.social-home{display:flex;flex-direction:column;gap:14px}
+.social-copy p{color:var(--muted-foreground)}
 
 /* Contributors (cards + minimal purple line-art avatars) */
 .contrib-home{margin:32px 0 8px}
@@ -253,6 +255,7 @@ body.menu-open{overflow:hidden}
 .hero-actions .btn{width:auto}
 .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:0}
 .stat{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:84px;padding:14px 16px;border:0;border-radius:var(--r-md);background:var(--wash)}
+.social-home{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}
 .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
 .drives{grid-template-columns:repeat(2,minmax(0,1fr))}
 .row{grid-template-columns:18px minmax(0,1fr) 110px 80px}

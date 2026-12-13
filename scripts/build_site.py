@@ -33,8 +33,8 @@ SECTIONS = ["API", "CI", "Master"]
 EXTRA_PAGES = ["CONTRIBUTING.md"]
 SITE_URL = "https://vault.hclap.tech"
 REPO_URL = "https://github.com/H0ussamCl4p/ENSAMC"
+INSTAGRAM_URL = "https://www.instagram.com/ensamienparrainage/"
 LINKEDIN = "https://www.linkedin.com/company/ensamien-parrainage/posts/"
-FLOW_URL = "https://flow.hclap.tech/"
 ORIENTATION = "CI/orientation-filieres.html"
 DRIVES_PAGE = "drives.html"
 QCM_PAGE = "qcm.html"
@@ -337,6 +337,7 @@ ICONS = {
     "pdf": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16v-4h1.2a1.2 1.2 0 0 1 0 2.4H8.5"/>',
     "download": '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
     "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+    "instagram": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r=".75" fill="currentColor" stroke="none"/>',
     "star": '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>',
     "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
     "quiz": '<circle cx="12" cy="12" r="9"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/>',
@@ -695,7 +696,6 @@ def build_home(tree):
         counts["notes"] += ext == ".md"
         counts["code"] += ext in CODE
         counts["nb"] += ext == ".ipynb"
-
     body = f"""
 <section class="home-hero">
 <span class="eyebrow">Ensamien Parrainage</span>
@@ -703,7 +703,17 @@ def build_home(tree):
 <p class="hero-lede">Notes, exercises and solutions, by students.</p>
 <div class="hero-actions">
 <button class="btn" type="button" data-search>{icon('search')}Search the vault</button>
-<a class="btn star-btn hero-star" href="{REPO_URL}" target="_blank" rel="noopener">{icon('star')}<span>Star on GitHub</span>{star_slot()}</a>
+<a class="btn star-btn hero-star" href="{REPO_URL}" target="_blank" rel="noopener" aria-label="Star ENSAMC on GitHub">{icon('star')}<span>Star ENSAMC on GitHub</span>{star_slot()}</a>
+</div>
+</section>
+<section class="card social-home">
+<div class="social-copy">
+<h2>Follow Ensamien Parrainage</h2>
+<p>Stay connected and keep up with the community.</p>
+</div>
+<div class="about-actions">
+<a class="btn outline" href="{INSTAGRAM_URL}" target="_blank" rel="noopener">{icon('instagram')}Instagram</a>
+<a class="btn outline" href="{LINKEDIN}" target="_blank" rel="noopener">{icon('linkedin')}LinkedIn</a>
 </div>
 </section>
 <div class="stats">
@@ -718,14 +728,6 @@ def build_home(tree):
 </div>
 <div class="contrib-grid">{"".join(contributor_card(c) for c in CONTRIBUTORS)}</div>
 </section>
-<div class="card about">
-<h2>Ensamien Parrainage</h2>
-<div class="about-actions">
-<a class="btn" href="{LINKEDIN}" rel="noopener">{icon('linkedin')}Follow on LinkedIn</a>
-<a class="btn soft" href="{FLOW_URL}" rel="noopener">Open Flow</a>
-<a class="btn outline" href="CONTRIBUTING.html">Contribute</a>
-</div>
-</div>
 """
     add_search(page_url, "Home", "", "Vault course notes exercises solutions Ensamien Parrainage")
     write(page_url, layout(tree, page_url, "", "Home", body))
