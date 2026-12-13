@@ -702,10 +702,9 @@ def build_home(tree):
 <div class="stat"><span class="stat-label">Code</span><span class="stat-value num">{counts['code']}</span></div>
 <div class="stat"><span class="stat-label">Notes</span><span class="stat-value num">{counts['notes'] + counts['nb']}</span></div>
 </div>
-<p class="muted note-line">Student project, not official. Check solutions with your teachers.</p>
 <section class="contrib-home">
 <div class="contrib-head">
-<div><h2 class="list-title">Contributors</h2><p class="muted">Students building and sharing resources on Vault.</p></div>
+<div><h2 class="list-title">Contributors</h2></div>
 <a class="btn outline" href="{CONTRIBUTORS_PAGE}">All contributors</a>
 </div>
 <div class="contrib-grid">{"".join(contributor_card(c) for c in CONTRIBUTORS)}</div>
@@ -807,7 +806,7 @@ def build_contributors(tree):
                '<p>Want to join this page? Share your notes or corrections via <a href="CONTRIBUTING.html">Contribute</a>.</p>'
                '</div></article>')
     body = (page_head([("Ensamien Parrainage", "purple"), (f"{n} contributor{'s' if n != 1 else ''}", "gray")],
-                      "Contributors", "The students behind Vault.") +
+                      "Contributors") +
             callout +
             f'<div class="contrib-grid">{cards}</div>')
     names = " ".join(f'{c["name"]} {c["role"]} {c["field"]} {c["work"]}' for c in CONTRIBUTORS)
