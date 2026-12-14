@@ -1,33 +1,102 @@
 # Contribuer
 
-## Où mettre un fichier
+Merci de partager tes cours, exercices et corrections avec les autres étudiants. Les contributions se font par pull request (PR) : elles sont relues avant d'être ajoutées au site.
 
-`<cycle>/<niveau ou filière>/<semestre>/<module>/<sous-module>/<type>/`
+## Choisir une tâche
 
-- cycle : `API`, `CI`, `Master`
-- niveau ou filière : `api1`, `api2`, `cs2c`, `iagi`, `gsi`..., ou `tronc-commun` pour un module suivi par toutes les filières
-- semestre : `s1`, `s2`... comme dans le programme officiel (en API : S1 et S2 en API1, S3 et S4 en API2)
-- module : le nom officiel du module sur [ensam-casa.ma](https://www.ensam-casa.ma/), en minuscules sans accents, par exemple `systeme-d-exploitation-linux` ; mettre le nom exact dans le `title:` du `README.md` du module
-- sous-module : quand un module en regroupe plusieurs, par exemple `informatique-1/algorithmique`
-- type : `cours`, `td/tdN`, `tp/tpN`, `projet`, `assets` pour les images
+Pour contribuer aux ressources IAGI, tu peux prendre une des tâches ouvertes :
 
-Un module commun à toutes les filières va dans `tronc-commun`. Un module partagé par quelques filières reste dans le dossier d'une filière, et les pages des autres filières le mettent en lien.
+- [IAGI S2 — CI1](https://github.com/H0ussamCl4p/ENSAMC/issues/4)
+- [IAGI S3 — CI2](https://github.com/H0ussamCl4p/ENSAMC/issues/5)
+- [IAGI S4 — CI2](https://github.com/H0ussamCl4p/ENSAMC/issues/6)
+- [IAGI S5 — CI3 et ses deux options](https://github.com/H0ussamCl4p/ENSAMC/issues/7)
 
-## Noms de fichiers
+Commente l'issue pour indiquer que tu la prends. Vérifie aussi qu'aucune ressource équivalente n'existe déjà dans le dépôt. Si tu as une question ou une idée qui ne correspond pas à ces tâches, ouvre une nouvelle issue.
 
-Minuscules, pas d'accents, pas d'espaces, des tirets entre les mots. Exemples : `td/td2/correction.md`, `td/td2/enonce.pdf`, `tp/tp1/tp1-ex3.c`, `tp/tp2/tp2-ex2-q1.py`. Un préfixe `00-`, `01-` sert à garder l'ordre de lecture.
+## Envoyer une contribution avec un fork
 
-## Fichiers Markdown
+Si tu n'as pas les droits d'écriture sur le dépôt, utilise un fork :
 
-Mettre un en-tête en haut du fichier, il servira pour le site plus tard :
+1. Sur [ENSAMC](https://github.com/H0ussamCl4p/ENSAMC), clique sur **Fork**.
+2. Clone ton fork et crée une branche de travail. Remplace `<ton-compte>` par ton nom d'utilisateur GitHub et adapte le nom de branche au semestre.
+
+   ```bash
+   git clone https://github.com/<ton-compte>/ENSAMC.git
+   cd ENSAMC
+   git remote add upstream https://github.com/H0ussamCl4p/ENSAMC.git
+   git switch -c ajout-ressources-iagi-s2
+   ```
+
+3. Ajoute les ressources et vérifie le résultat localement (voir **Prévisualiser le site** ci-dessous).
+4. Enregistre et pousse ta branche :
+
+   ```bash
+   git add CI/iagi/
+   git commit -m "Add IAGI S2 resources"
+   git push -u origin ajout-ressources-iagi-s2
+   ```
+
+5. Depuis GitHub, ouvre une PR de ta branche vers `H0ussamCl4p/ENSAMC:main`. Ajoute un lien vers l'issue : utilise `Closes #4` si la PR termine entièrement l'issue, ou `Relates to #4` si le travail est partiel.
+
+Tu peux aussi ouvrir une PR en brouillon si tu veux commencer une contribution et demander des retours avant qu'elle soit terminée.
+
+## Où mettre les fichiers
+
+La structure générale est :
+
+```text
+<cycle>/<niveau-ou-filiere>/<semestre>/<module>/<type>/
+```
+
+- Cycle : `API`, `CI` ou `Master`.
+- Niveau ou filière : `api1`, `api2`, `cs2c`, `iagi`, `gsi`..., ou `tronc-commun` pour un module suivi par toutes les filières.
+- Semestre : `s1`, `s2`, etc., selon le programme officiel.
+- Module : nom officiel du module, en minuscules sans accents, par exemple `ingenierie-de-developpement-web`.
+- Type : `cours/`, `td/tdN/`, `tp/tpN/`, `projet/` ou `assets/` pour les images.
+
+Exemple pour un cours spécifique à l'IAGI :
+
+```text
+CI/iagi/s2/ingenierie-de-developpement-web/cours/
+```
+
+Un module commun à toutes les filières va dans `CI/tronc-commun/`. Pour un module déjà présent dans une autre filière et partagé avec l'IAGI, ajoute un lien vers cette ressource dans la page IAGI au lieu de la copier. Consulte [CI/iagi/README.md](CI/iagi/README.md) et les dossiers existants avant de créer une nouvelle structure.
+
+Pour chaque nouveau module, ajoute un `README.md` avec le nom officiel dans son `title:` et des liens ou une courte description des ressources.
+
+## Noms et formats de fichiers
+
+- Utilise des minuscules, sans accents ni espaces, avec des tirets entre les mots : `td/td1/enonce.pdf`, `td/td1/correction.md`.
+- Ajoute un préfixe `00-`, `01-`, etc. lorsque l'ordre de lecture est important.
+- Utilise des noms qui indiquent clairement le contenu, le module et, si utile, l'année ou la date.
+- Ne partage que des documents que tu as le droit de redistribuer. Indique leur source et leur auteur dans la PR. N'ajoute pas de données personnelles d'étudiants.
+
+Pour un fichier Markdown, ajoute un en-tête au début :
 
 ```yaml
 ---
-title: TD2 Boucles et tableaux
+title: TD1 — Introduction
 date: 2025-10-01
 author: Prénom NOM
-tags: [algorithmique, api1]
+tags: [iagi, s2]
 ---
 ```
 
-Pour les images, utiliser la syntaxe Markdown classique avec un chemin vers `assets/`, pas la syntaxe `![[...]]` d'Obsidian.
+Pour les images, utilise la syntaxe Markdown classique avec un chemin vers `assets/`, pas la syntaxe `![[...]]` d'Obsidian.
+
+## Prévisualiser le site
+
+Depuis la racine du dépôt, installe les dépendances du générateur une fois, puis génère le site :
+
+```bash
+python -m pip install -r requirements-site.txt
+python scripts/build_site.py
+```
+
+Pour lancer la prévisualisation locale :
+
+```bash
+python -m http.server 8000 --directory _site
+```
+
+Ouvre ensuite <http://localhost:8000/CI/iagi/index.html>. Après chaque modification, relance `python scripts/build_site.py` et actualise la page.
