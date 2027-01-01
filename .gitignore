@@ -26,4 +26,5 @@ node_modules/
 
 # Site build (Vault)
 _site/
+.cache/
 .claude/

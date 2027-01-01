@@ -1,0 +1,57 @@
+# Settings of this school for vault-site, the generator: https://github.com/H0ussamCl4p/vault-site
+site_url: https://vault.hclap.tech
+repo_url: https://github.com/H0ussamCl4p/ENSAMC
+community: Ensamien Parrainage
+brand_by: By ENSAMIENParrainage
+audience: ENSAM Casablanca students
+social:
+  instagram: https://www.instagram.com/ensamienparrainage/
+  linkedin: https://www.linkedin.com/company/ensamien-parrainage/posts/
+sections:
+  API: Integrated prep cycle
+  CI: Engineering cycle
+  Master: Master's
+short_sections:
+- API
+levels:
+  avant-api1: Get ready for prépa
+  api1: Prep year 1
+  api2: Prep year 2
+  tronc-commun: Modules communs à toutes les filières
+  cs2c: Cybersécurité et Cloud Computing
+  iagi: Intelligence Artificielle et Génie Informatique
+  gsi: Génie des Systèmes Industriels
+  gsmi: Génie des Systèmes Mécaniques Industriels
+  gem: Génie Électromécanique
+  gm2a: Génie Mécatronique pour l'Automobile et l'Aéronautique
+  msei: Management des Systèmes Électriques Intelligents
+guides:
+- label: Choosing a program
+  page: CI/orientation-filieres.html
+drives:
+- name: API1
+  year: 2026-2027
+  id: 1agpbin9asgD10WXHt4Agk_-0C27z8CY-
+- name: API2
+  year: 2026-2027
+  id: 13TV1AZulLeBDfWJQB11-BYGQg9lmQzL9
+- name: GSI
+  year: 2025-2026
+  id: 186BMD4eDyG8JPjyYd6-sNqbF8_W_XPgL
+- name: GM2A
+  year: 2026-2027
+  id: 16gkD6kp0codf8mjscpTy4R54hoFfGbHf
+- name: MSEI
+  year: 2025-2026
+  id: 1-APZVKuBcKRbjmePPZj6OHiQq5TOmYAY
+contributors:
+- name: Houssam Choubik
+  role: Founder & President
+  field: Cybersecurity & Cloud Computing (CS2C)
+  work: Vault, API1, API2, CI CS2C, Tronc commun
+  avatar: 0
+- name: Zakariya Arrafi
+  role: Contributor
+  field: Génie des Systèmes Mécaniques Industriels (GSMI)
+  work: Algèbre 1 & 3, Analyse 3, Informatique 1, Mécanique du point, MDS, MI
+  avatar: 1
