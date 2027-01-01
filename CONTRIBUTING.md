@@ -81,17 +81,19 @@ Pour les images, utilise la syntaxe Markdown classique avec un chemin vers `asse
 
 ## Prévisualiser le site
 
-Depuis la racine du dépôt, installe les dépendances du générateur une fois, puis génère le site :
+Le site est généré par [vault-site](https://github.com/H0ussamCl4p/vault-site). Clone-le à côté de ce dépôt, puis installe ses dépendances une fois et génère le site :
 
 ```bash
-python -m pip install -r requirements-site.txt
-python scripts/build_site.py
+git clone https://github.com/H0ussamCl4p/vault-site.git
+cd vault-site
+python -m pip install -r requirements.txt
+python build_site.py ../ENSAMC
 ```
 
 Pour lancer la prévisualisation locale :
 
 ```bash
-python -m http.server 8000 --directory _site
+python -m http.server 8000 --directory ../ENSAMC/_site
 ```
 
-Ouvre ensuite <http://localhost:8000/>. Après chaque modification, relance `python scripts/build_site.py` et actualise la page.
+Ouvre ensuite <http://localhost:8000/>. Après chaque modification, relance `python build_site.py ../ENSAMC` et actualise la page.
