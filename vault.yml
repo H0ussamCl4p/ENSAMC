@@ -9,9 +9,13 @@ social:
   linkedin: https://www.linkedin.com/company/ensamien-parrainage/posts/
 # News at the top of the home page. Remove this block to hide it.
 announcement:
-  title: +3 new exams
-  detail: API2 · S3 · 2026-2027
+  title: +4 new exams
+  detail: API1 · S1 and API2 · S3 · 2026-2027
   links:
+  - label: Analyse 1
+    path: API/api1/s1/analyse-1/examens/examen-2026-2027.pdf
+  - label: Analyse 1 (correction)
+    path: API/api1/s1/analyse-1/examens/examen-2026-2027-correction-arrafi-zakariya.pdf
   - label: Électronique Numérique
     path: API/api2/s3/electronique-numerique/examens/examen-2026-2027.pdf
   - label: Électrocinétique
@@ -64,5 +68,5 @@ contributors:
 - name: Zakariya Arrafi
   role: Contributor
   field: Génie des Systèmes Mécaniques Industriels (GSMI)
-  work: Algèbre 1 & 3, Analyse 3, Informatique 1, Mécanique du point, MDS, MI
+  work: Algèbre 1 & 3, Analyse 1 & 3, Informatique 1, Mécanique du point, MDS, MI
   avatar: 1
